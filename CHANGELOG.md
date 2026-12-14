@@ -1,5 +1,12 @@
 # Me-Myself changelog
 
+## 14 December 2026 · Me-Myself
+
+- Added an Ivory home with a monochrome portrait, six labeled shortcuts and a theme-aware link to WILL OS. Saved themes still take priority.
+- Replaced cinematic page sequences with an interruptible 150ms fade. Reduced motion switches immediately.
+- Moved Byte and motion controls into the footer, simplified the header and improved text contrast and navigation tests.
+
+
 ## Released · 14 December 2026
 
 The private Gallery Manager and public Photography feed are live on Me-Myself 29c2ee0 and WILL OS ccb0e44.

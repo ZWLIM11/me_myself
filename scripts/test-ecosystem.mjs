@@ -61,6 +61,7 @@ try {
       label,
     );
   await visit("home");
+  assert.equal(await page.locator("html").getAttribute("data-will"), "Ivory");
   await page.evaluate(() => localStorage.setItem("portfolio-theme", "light"));
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("data-will"), "Ivory");
@@ -89,43 +90,114 @@ try {
     await page.evaluate(() => document.fonts.ready);
     const bounds = await page.evaluate(() => {
       const box = (s) => document.querySelector(s).getBoundingClientRect();
-      const hero = box(".home-hero"),
-        heading = box("#home-title"),
-        intro = box(".hero-copy"),
-        actions = box(".home-content .actions"),
-        education = box(".education");
+      const identity = box(".identity-panel"),
+        system = box(".system-panel");
+      const heading = box("#identity-title"),
+        photo = box(".identity-print"),
+        caption = box(".identity-panel .folio-caption");
+      const actions = box(".identity-panel .folio-link"),
+        education = box(".folio-education");
+      const links = [...document.querySelectorAll(".folio-panel a")];
       return {
-        above: box(".header").bottom <= box(".home-content .eyebrow").top,
+        above: box(".header").bottom <= box(".folio-label").top,
+        layout:
+          innerWidth <= 760
+            ? identity.bottom < system.top
+            : identity.right < system.left && identity.bottom === system.bottom,
         line:
           heading.height <
           1.5 *
             parseFloat(
-              getComputedStyle(document.querySelector("#home-title")).fontSize,
+              getComputedStyle(document.querySelector("#identity-title"))
+                .fontSize,
             ),
         order:
-          heading.bottom <= intro.top &&
-          intro.bottom <= actions.top &&
+          box(".folio-label").bottom + 10 <= heading.top &&
+          heading.bottom + 10 <= photo.top &&
+          photo.bottom < caption.top &&
+          caption.bottom <= actions.top &&
           actions.bottom + 16 <= education.top,
+        tiles:
+          box(".system-panel h2").bottom + 10 <= box(".folio-grid").top &&
+          box(".folio-grid").bottom < box(".system-panel .folio-caption").top,
         visible:
-          actions.bottom <= hero.bottom &&
-          education.bottom <= hero.bottom &&
-          actions.right <= hero.right,
-        links: [...document.querySelectorAll(".home-content .actions a")].every(
-          (a) => {
-            const r = a.getBoundingClientRect();
+          education.bottom <= identity.bottom && system.right <= innerWidth,
+        links:
+          links.length === 8 &&
+          links.every((a) => {
+            const r = a.getBoundingClientRect(),
+              panel = a.closest(".folio-panel").getBoundingClientRect();
             return (
               r.height >= 44 &&
-              r.bottom <= education.top &&
-              r.right <= hero.right
+              r.bottom <= panel.bottom &&
+              r.right <= panel.right &&
+              r.left >= panel.left &&
+              a.scrollWidth <= a.clientWidth + 1
             );
-          },
-        ),
+          }),
       };
     });
     for (const [key, value] of Object.entries(bounds))
       assert.ok(value, width + "x" + height + " " + key);
   }
-  console.log("13 hero layout checks passed");
+  console.log("13 portfolio layout checks passed");
+  // Rapid navigation updates the route now, even while a previous page fades.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const rapid = await page.evaluate(() => {
+    const pages = [];
+    for (const href of ["#about", "#projects", "#books", "#steam"]) {
+      document.querySelector('.folio-panel a[href="' + href + '"]').click();
+      pages.push(document.querySelector(".page.active").id);
+    }
+    return {
+      pages,
+      animations: document
+        .querySelector("#steam")
+        .getAnimations()
+        .map((a) => a.effect.getTiming().duration),
+    };
+  });
+  assert.deepEqual(rapid, {
+    pages: ["about", "projects", "books", "steam"],
+    animations: [150],
+  });
+  await page.goBack();
+  await shown("#books.active");
+  await page.goForward();
+  await shown("#steam.active");
+  await page.waitForFunction(
+    () => document.querySelector(".page.active").getAnimations().length === 0,
+    null,
+    { timeout: 1500 },
+  );
+  assert.equal(
+    await page.evaluate(
+      () => document.querySelector(".page.active").getAnimations().length,
+    ),
+    0,
+  );
+  assert.equal(
+    await page
+      .locator(
+        "#page-curtain,.travel-overlay,.skip-transition,.transition-speed",
+      )
+      .count(),
+    0,
+  );
+  await click(".menu-toggle");
+  await click('.header nav.open a[href="#home"]');
+  await shown("#home.active");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await click(".identity-panel .folio-link");
+  await shown("#about.active");
+  assert.equal(
+    await page.evaluate(
+      () => document.querySelector("#about").getAnimations().length,
+    ),
+    0,
+  );
+  await visit("home");
+
   for (const width of [320, 390, 820, 1440]) {
     await page.setViewportSize({ width, height: 880 });
     for (const theme of themes) {
@@ -136,6 +208,10 @@ try {
       assert.equal(
         await page.locator(".will-mark").first().getAttribute("href"),
         "https://will-os.limziwei2004.workers.dev/" + theme.toLowerCase(),
+      );
+      assert.equal(
+        await page.locator("#open-system").getAttribute("href"),
+        await page.locator(".will-mark").getAttribute("href"),
       );
       await click("[popovertarget=will-themes]");
       await shown("#will-themes [aria-pressed=true]");
@@ -149,11 +225,15 @@ try {
     await page.locator("[popovertarget=will-apps]").press("Enter");
     await click('#will-apps a[href="#books"]');
     await shown("#books.active");
-    if (width < 960) {
-      await click(".menu-toggle");
-      await shown(".header nav.open");
-      await esc();
-    }
+    await click(".menu-toggle");
+    await shown(".header nav.open");
+    await esc();
+    assert.equal(await page.locator(".menu-toggle:focus").count(), 1);
+    await click(".menu-toggle");
+    await click(".explore-menu summary");
+    await click('.explore-menu a[href="#photography"]');
+    await shown("#photography.active");
+    assert.equal(await page.locator(".header nav.open").count(), 0);
     for (const id of [
       "about",
       "projects",

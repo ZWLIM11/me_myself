@@ -1,7 +1,6 @@
 (() => {
-  const seal=document.querySelector('.hero-seal');
   const trigger=document.createElement('button');trigger.className='curiosity-trigger';trigger.type='button';trigger.setAttribute('aria-label','Explore your interests');trigger.setAttribute('aria-haspopup','dialog');trigger.innerHTML='<span class="curiosity-code" aria-hidden="true">&lt;/&gt;</span><span class="curiosity-hint">EXPLORE ↗</span>';
-  seal.removeAttribute('aria-hidden');seal.querySelector('svg').setAttribute('aria-hidden','true');seal.querySelector(':scope > span').remove();seal.append(trigger);
+  document.querySelector('.chapter-controls').prepend(trigger);
   const dialog=document.createElement('dialog');dialog.id='curiosity-dialog';dialog.setAttribute('aria-labelledby','curiosity-title');
   dialog.innerHTML='<button class="close-dialog" aria-label="Close curiosity explorer">×</button><p class="eyebrow">A LITTLE CURIOSITY</p><h2 id="curiosity-title">What catches your eye?</h2><p class="curiosity-intro">Choose a point. Follow the connection.</p><div class="curiosity-map"><svg viewBox="0 0 420 210" aria-hidden="true"><path class="map-guide" d="M70 60 210 150 350 60M70 60H350"/><path class="map-connection" d="M210 150 70 60"/><circle cx="210" cy="150" r="5"/></svg><button data-interest="data" aria-pressed="true"><span aria-hidden="true">◇</span>Data</button><button data-interest="code" aria-pressed="false"><span aria-hidden="true">&lt;/&gt;</span>Code</button><button data-interest="photo" aria-pressed="false"><span aria-hidden="true">⌑</span>Photography</button></div><div class="curiosity-description" aria-live="polite"><h3></h3><p></p></div><a class="button primary curiosity-destination" href="#projects"></a>';
   document.body.append(dialog);

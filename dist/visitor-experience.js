@@ -20,12 +20,6 @@
   item.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=false;show(false);button.focus();}});
  });}
  previews();if(grid)new MutationObserver(previews).observe(grid,{childList:true});
- // A selected door responds before the route's existing doorway reveal.
- document.querySelectorAll('.room-doors>a').forEach(door=>{
-  const handle=document.createElement('i');handle.className='room-handle';handle.setAttribute('aria-hidden','true');door.append(handle);
-  door.addEventListener('click',()=>{if(!reduced())door.classList.add('door-selected');});
- });
- document.addEventListener('portfolio:transitionend',()=>document.querySelectorAll('.door-selected').forEach(d=>d.classList.remove('door-selected')));
  // The journal belongs to the visitor; it never pretends to be Ziwei's review.
  for(const dialog of document.querySelectorAll('#book-dialog,.reading-summary')){
   const journal=document.createElement('form');journal.className='book-journal';

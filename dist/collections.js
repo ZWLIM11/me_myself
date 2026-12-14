@@ -29,16 +29,7 @@
     gallery.querySelector('.gallery-prev').disabled=index===0;
     gallery.querySelector('.gallery-next').disabled=index===galleryPhotos.length-1;
     gallery.querySelectorAll('[data-photo-select]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.photoSelect===id)));
-    if(origin&&!window.portfolioMotion.matches){
-      const frame=stage.querySelector('.photo-frame'), target=frame.getBoundingClientRect();
-      const visual=frame.querySelector('img,.photo-outline'),thumb=origin instanceof Element?origin.querySelector('.thumb-visual'):null;
-      if(url(photo.src)&&thumb&&target.width){
-        const from=thumb.getBoundingClientRect();
-        frame.animate([{transform:`translate(${from.left-target.left}px,${from.top-target.top}px) scale(${from.width/target.width},${from.height/target.height})`,opacity:.65},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.7,.2,1)'});
-      }else if(visual && target.width){
-        visual.animate([{opacity:.25,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'});
-      }
-    }
+    if(origin&&!window.portfolioMotion.matches) stage.animate([{opacity:.6},{opacity:1}],{duration:130});
   }
   const renderPhotos=category=>{
     galleryPhotos=pool().filter(p=>category==='All'||p.category===category);

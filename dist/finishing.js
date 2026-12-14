@@ -1,9 +1,7 @@
 (() => {
   const trigger=document.querySelector('.curiosity-trigger');
   trigger.setAttribute('aria-label','Meet Byte, the robot guide');
-  trigger.querySelector('.curiosity-hint').textContent='MEET BYTE';
-  let seen=false;try{seen=localStorage.getItem('portfolio-byte-discovered')==='true';}catch{}
-  if(!seen){const hint=document.createElement('span');hint.className='byte-first-hint';hint.textContent='Open the robot guide';hint.setAttribute('aria-hidden','true');trigger.append(hint);trigger.addEventListener('click',()=>{hint.remove();try{localStorage.setItem('portfolio-byte-discovered','true');}catch{}},{once:true});}
+  trigger.querySelector('.curiosity-hint').textContent='Meet Byte';
   const ids=['home','about','projects','photography','beyond','playground','living-room','board-games','books','steam','contact'],labels=['Home','About','Projects','Photos','Beyond the Screen','Playground','Living Room','Board Games','Reading Room','Gaming Room','Contact'];
   let visited=new Set();try{const saved=JSON.parse(localStorage.getItem('portfolio-passport'));if(Array.isArray(saved))visited=new Set(saved.filter(id=>ids.includes(id)));}catch{}
   const passport=document.createElement('details');passport.className='byte-passport';passport.innerHTML='<summary>Discovery passport <span></span></summary><p>Eleven chapters, eleven little discoveries. Progress stays on this device.</p><div class="passport-stamps"></div><p class="passport-status" role="status"></p><button class="passport-celebrate" disabled>Celebrate with Byte ✦</button><button class="passport-reset">Reset stamps</button>';

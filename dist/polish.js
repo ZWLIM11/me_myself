@@ -12,40 +12,8 @@
     nodes.forEach(node=>{if(node.nodeName==='BR'){line=document.createElement('span');line.className='heading-line';heading.append(line);}else line.append(node);});
   });
 
-  const nav=document.querySelector('.header nav');
-  const indicator=document.createElement('span');indicator.className='nav-indicator';indicator.ariaHidden='true';nav.append(indicator);
-  function moveIndicator(link=nav.querySelector('a.active')){
-    if(!link)return;
-    indicator.style.width=`${link.offsetWidth}px`;
-    indicator.style.transform=`translateX(${link.offsetLeft}px)`;
-    indicator.style.opacity='1';
-  }
-  nav.addEventListener('pointerover',event=>{const link=event.target.closest('a');if(link)moveIndicator(link);});
-  nav.addEventListener('pointerleave',()=>moveIndicator());
-  nav.addEventListener('focusin',event=>{if(event.target.matches('a'))moveIndicator(event.target);});
-  nav.addEventListener('focusout',()=>moveIndicator());
-  new ResizeObserver(()=>moveIndicator()).observe(nav);
-  document.fonts.ready.then(()=>moveIndicator());
-
-  const progress=document.createElement('div');progress.className='reading-progress';progress.ariaHidden='true';document.body.append(progress);
-  const hero=document.querySelector('.home-hero');
-  const seal=document.createElement('div');seal.className='hero-seal';seal.ariaHidden='true';
-  seal.innerHTML='<svg viewBox="0 0 120 120"><defs><path id="seal-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#seal-circle" textLength="282">DATA · CODE · PHOTOGRAPHY · </textPath></text></svg><span>&lt;/&gt;</span>';
-  hero.append(seal);
-  let heroVisible=true,frame=0;
-  new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;seal.classList.toggle('is-visible',heroVisible&&!document.hidden);schedule();}).observe(hero);
-  function paint(){
-    frame=0;const max=document.documentElement.scrollHeight-innerHeight;
-    progress.style.transform=`scaleX(${max>0?Math.min(1,Math.max(0,scrollY/max)):0})`;
-    hero.style.setProperty('--hero-scroll',`${heroVisible&&!reduced.matches?Math.min(scrollY*.055,22):0}px`);
-  }
-  function schedule(){if(!frame)frame=requestAnimationFrame(paint);}
-  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
-  new ResizeObserver(schedule).observe(document.querySelector('main'));
-  document.addEventListener('portfolio:pagechange',()=>{moveIndicator();schedule();pausePreviews();});
-  document.addEventListener('visibilitychange',()=>{seal.classList.toggle('is-visible',heroVisible&&!document.hidden);if(document.hidden)pausePreviews();});
-  schedule();moveIndicator();
-
+  document.addEventListener('portfolio:pagechange',pausePreviews);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pausePreviews();});
   // No preview requests until a visitor hovers or explicitly presses Play.
   const previews=new Set();
   function pausePreview(state){state.wanted=false;state.video.pause();state.video.classList.remove('is-playing');state.button.textContent='▷ Play preview';state.button.setAttribute('aria-pressed','false');}
@@ -74,13 +42,13 @@
   }
   preparePreviews();new MutationObserver(preparePreviews).observe(document.querySelector('#project-grid'),{childList:true});
   document.addEventListener('click',event=>{if(event.target.closest('[data-project]'))pausePreviews();});
-  addEventListener('blur',pausePreviews);reduced.addEventListener('change',()=>{pausePreviews();schedule();});
+  addEventListener('blur',pausePreviews);reduced.addEventListener('change',()=>{pausePreviews();});
 
   const lightbox=document.createElement('dialog');lightbox.id='photo-lightbox';lightbox.setAttribute('aria-labelledby','lightbox-title');
   lightbox.innerHTML='<button class="close-dialog" aria-label="Close photograph">×</button><div class="lightbox-stage"><img alt=""></div><div class="lightbox-footer"><div><h2 id="lightbox-title"></h2><p class="lightbox-caption"></p></div><div class="lightbox-controls"><button class="lightbox-prev" aria-label="Previous photograph">←</button><span class="lightbox-count" aria-live="polite"></span><button class="lightbox-next" aria-label="Next photograph">→</button></div></div>';
   document.body.append(lightbox);
   const image=lightbox.querySelector('img');let photos=[],index=0,revision=0;
-  async function showPhoto(origin){
+  async function showPhoto(){
     const version=++revision,p=photos[index];
     image.getAnimations().forEach(animation=>animation.cancel());
     image.src=safeURL(p.src);image.alt=p.alt||p.title;lightbox.dispatchEvent(new Event("photo:change"));
@@ -91,15 +59,12 @@
     lightbox.querySelector('.lightbox-prev').disabled=index===0;lightbox.querySelector('.lightbox-next').disabled=index===photos.length-1;
     try{await image.decode();}catch{return;}
     if(version!==revision||!lightbox.open||reduced.matches)return;
-    const rect=image.getBoundingClientRect();
-    const from=origin?{opacity:.35,transform:`translate(${origin.left-rect.left}px,${origin.top-rect.top}px) scale(${origin.width/rect.width},${origin.height/rect.height})`}:{opacity:.3,transform:'translateY(8px)'};
-    image.animate([from,{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.65,.3,1)'});
+    image.animate([{opacity:.6},{opacity:1}],{duration:130,easing:'ease-out'});
   }
   window.openPortfolioPhoto=(photo,source)=>{
     const ids=source.closest('#photo-gallery')?[...document.querySelectorAll('#photo-gallery [data-photo-select]')].map(el=>el.dataset.photoSelect):[...source.parentElement.querySelectorAll('[data-photo]')].map(el=>el.dataset.photo);
     photos=data.photography.filter(p=>safeURL(p.src)&&ids.includes(p.id));index=photos.findIndex(p=>p.id===photo.id);if(index<0)return;
-    const origin=source.querySelector('img').getBoundingClientRect();image.style.transformOrigin='top left';
-    lightbox.showModal();showPhoto(origin);
+    lightbox.showModal();showPhoto();
   };
   function step(direction){const next=index+direction;if(next<0||next>=photos.length)return;index=next;showPhoto();}
   lightbox.querySelector('.lightbox-prev').addEventListener('click',()=>step(-1));lightbox.querySelector('.lightbox-next').addEventListener('click',()=>step(1));

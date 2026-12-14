@@ -1,5 +1,10 @@
 # Me-Myself · WILL ecosystem
 
+## Me-Myself design · 14 December 2026
+
+The owner approved publishing this tested Me-Myself redesign only. Preserve the home panels, six direct links, visible text labels, monochrome portrait, persistent theme switcher and 150ms interruptible fade. Fresh visits use Ivory. Reduced motion skips the fade. Keep the shared WILL v1 files identical to the parent. Use dist/ecosystem.css for local presentation. Avoid restoring the legacy travel overlays, scroll reveals or hover tilt. Browser tests and deployment checks are in DESIGN_SYSTEM.md and PROGRESS.md.
+
+
 Live on 14 December 2026 — Me-Myself 29c2ee0 and WILL OS ccb0e44. Production checks passed. See PROGRESS.md. The approval covered this release. Keep later production changes subject to approval. Carry this documentation forward with the next approved merge.
 
 

@@ -19,8 +19,7 @@
   } catch {}
   let choice = allowed.includes(stored)
     ? stored
-    : { dark: "Obsidian", light: "Ivory", system: "System" }[stored] ||
-      "Obsidian";
+    : { dark: "Obsidian", light: "Ivory", system: "System" }[stored] || "Ivory";
   function apply(value) {
     if (allowed.includes(value)) {
       choice = value;

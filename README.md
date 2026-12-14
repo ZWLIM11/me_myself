@@ -1,23 +1,14 @@
 # Lim Ziwei — Portfolio
 
-## WILL OS design preview
+## Me-Myself and WILL OS
 
-Me-Myself is the public identity app in the WILL OS ecosystem. The WILL. wordmark returns to the parent platform. Use the grid to switch applications or the split circle to change appearance. See [design and testing](DESIGN_SYSTEM.md) and [progress](PROGRESS.md). This checkout contains a preview release.
+Me-Myself is the public portfolio in the WILL OS ecosystem. On Home, **Explore identity** opens About. Six shortcuts lead to Projects, Contact, Reading Room, Playground, Photography and Gaming Room. **Enter WILL OS** and the WILL. wordmark return to the parent site. The grid in the header opens the app switcher. Use the split circle to change appearance.
 
+The first visit uses Ivory. Saved preferences and links from WILL OS can select Obsidian, Silver or System. The two panels stack on narrow screens. Page links update immediately, including during the short fade. Use Motion at the bottom of the page or your device’s reduced motion setting to skip it. See [design and testing](DESIGN_SYSTEM.md) and [progress](PROGRESS.md).
 
-Home is a focused introduction. About, Projects, Photography, and Contact each have their own page; the homepage no longer duplicates their sections. Navigation uses a short opaque curtain transition, with instant switching when reduced motion is enabled. The Photography page retains its filters and expanding image viewer.
-
-A responsive, cinematic portfolio with five pages, smooth transitions, filterable projects, accessible project dialogs, mobile navigation, and reduced-motion support.
-
-The chapter design layer (`dist/chapters.css` and `dist/chapters.js`) gives About an editorial portrait layout and an interactive skills network, Projects a larger lead card with expanding detail imagery, Photography a featured frame and selectable contact sheet, and Contact a split layout on desktop. The chapter dock and progress line track navigation. Skill connections use shared project IDs from the content file; they are not proficiency ratings. Touch and keyboard input are supported, and motion follows the existing preference control.
-
-The additive interaction layer includes pointer-reactive project image tilt and highlights, magnetic buttons, click ripples, portrait parallax, and hover accents. Touch input keeps the existing tap interactions; reduced-motion preferences disable movement. Run `npm test` for interaction lifecycle checks.
-
-Spacious chapters use scroll-entry reveals and directional page transitions with a browser fallback. A small trailing ring expands into contextual action badges over projects and photos, while preserving the native cursor. Portrait lettering has a pointer-following warm highlight, and photo hover reveals camera-style corner marks. Motion respects accessibility preferences, and the fixed navigation remains available during long sections. These additions live in `dist/experience.css` and `dist/experience.js`.
+The 11 chapters include an interactive skills network, project demos, a photography viewer with keyboard and touch controls, a playground, book and game collections and contact options. The menu and the previous and next links use hash URLs. The three project case studies also have standalone pages.
 
 ## Run locally
-
-The polish layer (`dist/polish.js` and `dist/polish.css`) adds short heading-line staggers, a rotating Data / Code / Photography seal, subtle hero depth, a sliding navigation underline, and a gold reading-progress line. The photography contact sheet has a frame counter, arrow-key controls, and an expanding photo viewer with previous/next controls. The rotating Home badge opens a small interest explorer. All decorative motion respects reduced-motion preferences.
 
 For project-card video previews, fill in `caseStudies[projectId].previewVideoUrl` in `dist/collections-content.js` with a short MP4/WebM clip. Clips load only on interaction, play muted on desktop hover, and have a separate Play/Pause button for touch and keyboard visitors. They pause offscreen, on navigation, and when the tab loses focus. Reduced-motion and data-saving visitors receive manual playback. Empty fields leave the existing project images intact. The longer walkthrough still belongs in `videoUrl`.
 
@@ -31,7 +22,7 @@ Open http://127.0.0.1:4173. Run `npm run check` to check JavaScript syntax.
 
 ## Update your details
 
-The Home badge and Projects' 3D slot open a draggable robot guide (`dist/robot-guide.js` and `.css`). Select one of five destinations, use the arrow keys to rotate, reset the view, or trigger a short wave. This is a CSS 3D figure with no external engine or tracking. Reduced motion disables the wave and rotation easing; direct rotation remains under visitor control.
+The Meet Byte control and the 3D guide on Projects open a draggable robot guide (`dist/robot-guide.js` and `.css`). Select one of five destinations, use the arrow keys to rotate, reset the view, or trigger a short wave. This is a CSS 3D figure with no external engine or tracking. Reduced motion disables the wave and rotation easing; direct rotation remains under visitor control.
 
 ### Timeline, credentials, and collections
 

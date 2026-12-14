@@ -1,5 +1,14 @@
 # Me-Myself progress
 
+## Portfolio redesign ready for release · 14 December 2026
+
+Completed the responsive split home, theme-aware WILL OS link, compact menu, six shortcuts, footer utilities and synchronous navigation with one optional fade. Removed the old transition controls and stacked animations. Fixed the guide’s dependency on a removed project section and corrected text contrast.
+
+Passed npm run build, npm run check, npm test, JavaScript syntax checks, design mirror comparison and scripts/test-ecosystem.mjs. Checked 13 layout sizes, app and theme links, rapid route changes, Back and Forward, menu focus, reduced motion, doors, games, Byte, dialogs and a synthetic photo feed. Local Chrome axe checks reported zero violations over 16 routes in four themes. No dedicated TypeScript or lint task in this dependency-free static site. No physical phone or other engine checks. No blocker.
+
+Next action — fast-forward main to the tested commit and push the approved Me-Myself release. Verify Cloudflare’s production revision, files, palette handoff and gallery read access. Keep WILL OS and photo records untouched.
+
+
 ## Gallery live · 14 December 2026
 
 GitHub main and Cloudflare production succeeded for WILL OS ccb0e44 and Me-Myself 29c2ee0. Matched 28 WILL OS responses and 27 portfolio responses. The signed-out manager redirects to login, owner endpoints and private thumbnails returned 401, and a missing public image returned 404. The live public feed returned JSON with no-store and the expected portfolio origin. Chrome at 390 and 1440 px loaded Photography through the public feed without private calls. All four themes and cross-site navigation passed at 390, 820 and 1440 px.

@@ -98,6 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function refresh() {
     const choice = root.dataset.will;
     const home = systemHome + osPath("/", choice);
+    const systemLink = document.getElementById("open-system");
+    if (systemLink) systemLink.href = home;
     back.href = logo.href = apps.querySelector("a").href = home;
     for (const b of appearance.querySelectorAll("button"))
       b.setAttribute("aria-pressed", String(b.textContent === choice));

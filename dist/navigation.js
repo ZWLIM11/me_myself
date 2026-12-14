@@ -15,10 +15,6 @@
       sequence.dataset.page=pages[index];
       sequence.innerHTML=`<a href="#${pages[previous]}" aria-label="Previous page: ${labels[previous]}"><span aria-hidden="true">←</span><strong>${labels[previous]}</strong></a><span class="sequence-position">${String(index+1).padStart(2,'0')} / 11</span><a href="#${pages[next]}" aria-label="Next page: ${labels[next]}"><span>${next===0?'Home':'Next'} →</span><strong>${labels[next]}</strong></a>`;
     }
-    controls.querySelectorAll('.chapter-dock a').forEach((link,index)=>{
-      link.setAttribute('aria-label',labels[index]);
-      link.querySelector('.chapter-link-name').textContent=labels[index];
-    });
     document.addEventListener('portfolio:pagechange',update);update();
   }
   // Project documents use real root URLs so these links also work on a direct visit.
