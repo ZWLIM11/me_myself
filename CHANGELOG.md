@@ -1,5 +1,10 @@
 # Me-Myself changelog
 
+## Released · 14 December 2026
+
+The Ivory portfolio design and simpler chapter navigation are live on Me-Myself 2ef0ea2.
+
+
 ## 14 December 2026 · Me-Myself
 
 - Added an Ivory home with a monochrome portrait, six labeled shortcuts and a theme-aware link to WILL OS. Saved themes still take priority.
