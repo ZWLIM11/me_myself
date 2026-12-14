@@ -1,5 +1,10 @@
 # Me-Myself · WILL ecosystem
 
+## Gallery Manager · 14 December 2026
+
+The owner approved deploying both tested sites and separate gallery storage on the existing plan. Keep the gallery feed read-only and anonymous. Never give this site a private API, a cookie handoff or a storage binding. The authenticated editor lives at /app/archive/gallery in WILL OS. Test through scripts/test-ecosystem.mjs with WILL_TEST_ROOT pointing to WILL OS. No real test uploads or production credentials.
+
+
 Live on 14 December 2026 — Me-Myself 2fbf21b and WILL OS fa9f9b0. Production checks passed. See PROGRESS.md. The approval covered this release. Keep later production changes subject to approval. Carry this documentation forward with the next approved merge.
 
 

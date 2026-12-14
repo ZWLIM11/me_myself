@@ -242,6 +242,69 @@ try {
   }
   await visit("contact");
   assert.ok(await page.locator('a[href^="mailto:"]').count());
+  // Route only the public feed in this test browser. Never send test photos to Cloudflare.
+  const gallery = "https://will-os.limziwei2004.workers.dev/api/gallery/public";
+  const sample = ["City", "Food"].map((category, i) => ({
+    id: String(i).repeat(32),
+    category,
+    title: "Title <b>" + i + "</b>",
+    caption: "Test <i>caption</i>",
+    alt: "Sample " + i,
+  }));
+  let feed = sample;
+  let requests = 0;
+  await page.route(gallery + "**", async (route) => {
+    const req = route.request();
+    assert.equal(req.headers()["cookie"], undefined);
+    if (req.url() === gallery) {
+      requests++;
+      if (feed === null) return route.abort();
+      return route.fulfill({
+        json: feed,
+        headers: { "Access-Control-Allow-Origin": origin },
+      });
+    }
+    return route.fulfill({
+      path: "dist/assets/food.jpg",
+      contentType: "image/jpeg",
+    });
+  });
+  await page.goto(origin + "/?gallery=fixture#home");
+  await shown("#home.active");
+  assert.equal(requests, 0);
+  await page.goto(origin + "/?gallery=fixture#photography");
+  await shown(".gallery-feature [data-photo]");
+  assert.equal(await page.locator(".album-card").count(), 2);
+  assert.equal(await page.locator(".gallery-thumb").count(), 2);
+  assert.equal(await page.locator(".photo-caption b").count(), 0);
+  assert.equal(
+    await page.locator(".gallery-feature img").getAttribute("alt"),
+    "Sample 0",
+  );
+  await click(".gallery-feature [data-photo]");
+  await shown("#photo-lightbox[open]");
+  await page.keyboard.press("ArrowRight");
+  await page.waitForSelector('#photo-lightbox img[alt="Sample 1"]');
+  await esc();
+  await click('[data-album="everyday"]');
+  assert.equal(await page.locator(".gallery-thumb").count(), 1);
+  await click('[data-album=""]');
+  feed = null;
+  await page.goto(origin + "/?gallery=fixture#about");
+  await shown("#about.active");
+  await page.goto(origin + "/?gallery=fixture#photography");
+  await shown('#photography [role="status"] button');
+  feed = [];
+  await click('#photography [role="status"] button');
+  await shown(".photo-reserved");
+  await page.goto(origin + "/?gallery=fixture#about");
+  await shown("#about.active");
+  await page.goto(origin + "/?gallery=fixture#photography");
+  await shown(".photo-reserved");
+  assert.equal(await page.locator(".album-card").count(), 0);
+  console.log(
+    "Published feed, albums, safe captions, lightbox and removal passed",
+  );
   // The portfolio has five empty photo slots. Exercise its viewer with existing local photos in this test tab only.
   await page.route("**/collections-content.js*", async (r) => {
     const response = await r.fetch();

@@ -631,3 +631,20 @@ html[data-will] .home-bottom .location span {
 html[data-will] .home-bottom .education .status-dot {
   color: var(--ink);
 }
+
+/* Owner-supplied titles and captions can be longer than the original labels. */
+#photography
+  :is(.gallery-thumb span, .photo-caption, .photo-story, .photo-note-back),
+#photo-lightbox :is(.lightbox-footer > div, .photo-story) {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#photo-lightbox .lightbox-caption {
+  white-space: pre-line;
+}
+#photo-lightbox .lightbox-footer {
+  flex-wrap: wrap;
+}
+#photo-lightbox .lightbox-controls {
+  flex-shrink: 0;
+}

@@ -1,5 +1,14 @@
 # Me-Myself progress
 
+## Gallery integration · 14 December 2026 · feature/gallery-manager
+
+The owner approved production after testing. Added dist/gallery-feed.js and updated the existing collection and album renderers. Photography requests only the public catalogue on entry, validates gallery IDs, uses fixed image URLs and offers retry on failure. The original five themes return when no photos are public. Retained static viewer support.
+
+Build, syntax checks, gesture, guide and interaction tests passed. The Chrome suite passed 13 homepage checks, all four themes and navigation sizes, and an intercepted public feed with album counts, escaped text, arrow keys, retry and removal. No production photos or private account used. Physical devices and other browser engines remain untested.
+
+Next action — once WILL OS passes the final tests and the public endpoint is live, fast-forward main, push and verify the live Photography page and theme navigation.
+
+
 ## Live interface review · 14 December 2026
 
 GitHub main and successful Cloudflare production builds confirmed Me-Myself 2fbf21b and WILL OS fa9f9b0. Verified 25 portfolio and 28 platform responses against local artifacts. All four themes survived navigation between sites at 390, 820 and 1440 px. The public platform remains script-free. Signed-out requests to the workspace and Command Center redirect to sign-in. The session endpoint and protected assets returned 401 and the direct Codex API path returned 404. No owner credentials used.

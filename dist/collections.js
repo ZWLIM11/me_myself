@@ -42,11 +42,17 @@
   }
   const renderPhotos=category=>{
     galleryPhotos=pool().filter(p=>category==='All'||p.category===category);
-    gallery.innerHTML=`<div class="gallery-feature" aria-live="polite"></div><div class="gallery-selection"><div class="gallery-toolbar"><span class="eyebrow">CONTACT SHEET</span><div><button class="gallery-prev" aria-label="Previous featured photograph">←</button><span class="gallery-count"></span><button class="gallery-next" aria-label="Next featured photograph">→</button></div></div><div class="gallery-rail">${galleryPhotos.map(photo=>`<button class="gallery-thumb" data-photo-select="${e(photo.id)}" aria-label="Feature ${e(photo.title)}" aria-pressed="false"><span class="thumb-visual photo-${e(photo.category.toLowerCase())}">${url(photo.src)?`<img src="${e(url(photo.src))}" alt="" loading="lazy">`:'<span aria-hidden="true">⌑</span>'}</span><span>${e(photo.category)}<small>${e(photo.title)}</small></span></button>`).join('')}</div><p class="gallery-hint">${galleryPhotos.some(photo=>url(photo.src))?'Select a photograph to enlarge it.':'These are the themes I plan to photograph. No photos have been published yet.'}</p></div>`;
+    gallery.innerHTML=`<div class="gallery-feature" aria-live="polite"></div><div class="gallery-selection"><div class="gallery-toolbar"><span class="eyebrow">CONTACT SHEET</span><div><button class="gallery-prev" aria-label="Previous featured photograph">←</button><span class="gallery-count"></span><button class="gallery-next" aria-label="Next featured photograph">→</button></div></div><div class="gallery-rail">${galleryPhotos.map(photo=>`<button class="gallery-thumb" data-photo-select="${e(photo.id)}" aria-label="Feature ${e(photo.title)}" aria-pressed="false"><span class="thumb-visual photo-${e(photo.category.toLowerCase())}">${url(photo.src)?`<img src="${e(url(photo.thumb||photo.src))}" alt="" loading="lazy">`:'<span aria-hidden="true">⌑</span>'}</span><span>${e(photo.category)}<small>${e(photo.title)}</small></span></button>`).join('')}</div><p class="gallery-hint">${galleryPhotos.some(photo=>url(photo.src))?'Select a photograph to enlarge it.':'Explore the themes I like to photograph.'}</p></div>`;
     if(galleryPhotos.length)selectPhoto(galleryPhotos.some(p=>p.id===selectedPhoto)?selectedPhoto:galleryPhotos[0].id);
     else {gallery.querySelector('.gallery-feature').innerHTML='<p>No photographs in this collection yet.</p>';gallery.querySelector('.gallery-count').textContent='00 / 00';gallery.querySelectorAll('.gallery-toolbar button').forEach(button=>button.disabled=true);}
   };
   renderPhotos('All');
+  document.addEventListener('portfolio:photos',()=>{
+    album=null;
+    selectedPhoto=null;
+    renderFilters();
+    renderPhotos('All');
+  });
   document.addEventListener('portfolio:albumchange',event=>{album=(data.photoCollections||[]).find(item=>item.id===event.detail)||null;renderFilters();renderPhotos('All');});
   gallery.addEventListener('click',event=>{
     const thumb=event.target.closest('[data-photo-select]');

@@ -1,5 +1,10 @@
 # Me-Myself changelog
 
+## Photography · 14 December 2026
+
+The Photography page loads your published WILL OS photos when opened. Categories populate collections automatically. Thumbnails, captions, keyboard navigation and the full-screen viewer work with published photos.
+
+
 ## Released · 14 December 2026
 
 The homepage layout and wording updates are live on Me-Myself 2fbf21b and WILL OS fa9f9b0.
