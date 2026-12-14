@@ -1,5 +1,10 @@
 # Lim Ziwei — Portfolio
 
+## WILL OS design preview
+
+Me-Myself is the public identity app in the WILL OS ecosystem. The WILL. wordmark returns to the parent platform. Use the grid to switch applications or the split circle to change appearance. See [design and testing](DESIGN_SYSTEM.md) and [progress](PROGRESS.md). This checkout contains a preview release.
+
+
 Home is a focused introduction. About, Projects, Photography, and Contact each have their own page; the homepage no longer duplicates their sections. Navigation uses a short opaque curtain transition, with instant switching when reduced motion is enabled. The Photography page retains its filters and expanding image viewer.
 
 A responsive, cinematic portfolio with five pages, smooth transitions, filterable projects, accessible project dialogs, mobile navigation, and reduced-motion support.

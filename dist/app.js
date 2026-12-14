@@ -25,7 +25,6 @@
   async function showPage(id, initial = false) {
     if (!pages.includes(id)) id = 'home';
     const roomIds=['books','board-games','steam'];
-    if(roomIds.includes(id)&&current!=='living-room'&&current!==id){id='living-room';history.replaceState(null,'','#living-room');}
     // Only crossing an interior doorway uses room effects; outside destinations own their transition.
     const roomJourney=(current==='living-room'&&roomIds.includes(id))||(roomIds.includes(current)&&id==='living-room');
     closeMenu();

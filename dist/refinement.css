@@ -8,8 +8,8 @@ html[data-theme=light] .case-footer,html[data-theme=light] .case-footer>a{color:
 html[data-theme=light] :is(.section-heading .eyebrow,.about-toolkit .eyebrow,.project-category,.about-photo>span){color:var(--accent)}
 html[data-theme=light] :is(.page:not(.home-page) .muted,.about-facts p span,.about-facts small,.journey-list p,.playground-heading>p:not(.eyebrow),.playground-heading small,.robot-slot p,.email-options p,.email-options small,.contact-page footer,.contact-page footer .logo,.filter:not(.active)){color:var(--muted)!important}
 /* The graph keeps its dark plotting canvas in either theme. */
-html[data-theme=light] .cluster-lab{--ink:#f3efe5;--muted:#b5c2b4;--accent:#d8c49a;--bg:#0d1412;color:var(--ink)}
-html[data-theme=light] .cluster-lab .button.primary{color:#17241f}
+
+
 .theme-toggle{min-height:44px;border:1px solid var(--line);border-radius:24px;padding:8px 16px;font:inherit;font-size:12px;color:var(--ink);background:var(--surface);cursor:pointer;white-space:nowrap}
 .chapter-controls .chapter-dock{display:none}.chapter-controls,body:has(.home-page.active) .chapter-controls{grid-template-columns:1fr auto auto;gap:24px}.chapter-controls .page-sequence{grid-column:1;grid-row:1;justify-content:space-between;max-width:520px}.chapter-controls #motion-toggle{grid-column:2;grid-row:1}.chapter-controls .theme-toggle{grid-column:3;grid-row:1}
 .home-content .byte-chat-launch,.contact-content>.byte-chat-launch,.robot-slot .byte-chat-launch,.robot-slot~.byte-tour-launch{display:none}

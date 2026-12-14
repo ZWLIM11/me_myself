@@ -1,0 +1,13 @@
+# Me-Myself progress
+
+## WILL ecosystem · 14 December 2026 · feature/will-ecosystem
+
+Started from bb57667. Audited vanilla navigation, the overlapping CSS layers, generated pages, all 11 main chapters, interactions, asset references and the existing static Cloudflare setup. Updated the shell, typographic hierarchy, room entry, four palettes, project pages, controls, footer and local preview MIME types. All original assets remain. See DESIGN_SYSTEM.md for the file map.
+
+The build, JavaScript syntax checks and all three existing test scripts passed. Chrome covered all hash routes, standalone pages and appearance controls at 320, 390, 820 and 1440 px. Checked legacy light migration, invalid input, system changes, mobile menu, Escape, résumé, Byte and chat, three project dialogs, filters and previews, sports, K-means, reaction controls, shelving and room links, Steam detail, five board game dialogs and contact links. Fixed the mobile portrait overlap and the light K-means controls. The final filter test uses the two current web projects. The book test follows the filtered summary dialog. No production credentials used.
+
+All five original gallery entries have empty sources. Tested viewer and keyboard navigation using two local images injected only in the browser test. No replacement photographs were published. Read-only external checks confirmed the project and game sites responded, Instagram redirected and JobStreet denied the automated HEAD request (403). Manually verify the JobStreet profile when signed in. No email sent, external accounts accessed or full third-party games played.
+
+Public previews are [WILL OS](https://will-os-design-v1.limziwei2004.workers.dev/) and [Me-Myself](https://me-myself-design-v1.limziwei2004.workers.dev/). Wrangler was signed out. The Cloudflare connector created separate Workers serving public files with no bindings. Production modification times remained unchanged. All 30 platform and 110 portfolio responses matched staged SHA-256 hashes. /app, /login, /api/session, /auth/pc and private asset probes returned 404 on both previews. Explicit owner links go to the protected production route. Chrome verified four-theme round trips, Reading Room, Gaming Room and the return wordmark at 390, 820 and 1440 px. Local visual review covered 18 pairs at those widths. Physical devices and non-Chromium engines remain unverified.
+
+**Next action** Review the preview pair with the owner. Obtain explicit production approval before merging or deploying either project. If approved, publish Me-Myself first so its theme parser and room links are ready, then WILL OS. Recheck route isolation and appearance on both sites.

@@ -1,0 +1,210 @@
+// Optional Chrome checks. Resolve Playwright from this repository or a companion checkout.
+import { createRequire } from "node:module";
+import { resolve } from "node:path";
+import { spawn } from "node:child_process";
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import { themes } from "../dist/will/v1.mjs";
+const require = createRequire(
+  resolve(process.env.WILL_TEST_ROOT || ".", "package.json"),
+);
+const { chromium } = require("playwright");
+const origin = "http://127.0.0.1:4593";
+const server = spawn(process.execPath, ["scripts/serve.mjs"], {
+  env: { ...process.env, PORT: "4593" },
+  stdio: ["ignore", "pipe", "inherit"],
+});
+let browser;
+try {
+  await once(server.stdout, "data");
+  browser = await chromium.launch({ channel: "chrome" });
+  const errors = [];
+  const page = await browser.newPage({
+    reducedMotion: "reduce",
+    colorScheme: "dark",
+  });
+  page.setDefaultTimeout(4500);
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.route("**/*", (route) =>
+    route
+      .request()
+      .url()
+      .startsWith(origin + "/")
+      ? route.continue()
+      : route.abort(),
+  );
+  const click = (selector) => page.locator(selector).first().click();
+  const shown = (selector) =>
+    page.locator(selector).first().waitFor({ state: "visible" });
+  const esc = () => page.keyboard.press("Escape");
+  const visit = async (id) => {
+    await page.goto(origin + "/#" + id);
+    await shown("#" + id + ".active");
+  };
+  const dialog = async (button, id) => {
+    await click(button);
+    await shown("#" + id + "[open]");
+    await esc();
+    await page.locator("#" + id).waitFor({ state: "hidden" });
+  };
+  const fit = async (label) =>
+    assert.ok(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <= innerWidth &&
+          [
+            ...document.querySelectorAll(
+              ".will-tools button,.will-mark,.menu-toggle",
+            ),
+          ].every((e) => e.getBoundingClientRect().right <= innerWidth + 1),
+      ),
+      label,
+    );
+  await visit("home");
+  await page.evaluate(() => localStorage.setItem("portfolio-theme", "light"));
+  await page.reload();
+  assert.equal(await page.locator("html").getAttribute("data-will"), "Ivory");
+  await page.goto(origin + "/?will-theme=invalid#books");
+  await shown("#books.active");
+  assert.equal(await page.locator("html").getAttribute("data-will"), "Ivory");
+  for (const width of [320, 390, 820, 1440]) {
+    await page.setViewportSize({ width, height: 880 });
+    for (const theme of themes) {
+      await page.goto(origin + "/?will-theme=" + theme + "#home");
+      await shown(".will-mark");
+      assert.equal(await page.locator("html").getAttribute("data-will"), theme);
+      assert.equal(page.url(), origin + "/#home");
+      assert.equal(
+        await page.locator(".will-mark").first().getAttribute("href"),
+        "https://will-os.limziwei2004.workers.dev/" + theme.toLowerCase(),
+      );
+      await click("[popovertarget=will-themes]");
+      await shown("#will-themes [aria-pressed=true]");
+      await click("#will-themes [data-choice=" + theme + "]");
+      await fit(width + " " + theme);
+    }
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.waitForSelector("html[data-theme=light]");
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.waitForSelector("html[data-theme=dark]");
+    await page.locator("[popovertarget=will-apps]").press("Enter");
+    await click('#will-apps a[href="#books"]');
+    await shown("#books.active");
+    if (width < 960) {
+      await click(".menu-toggle");
+      await shown(".header nav.open");
+      await esc();
+    }
+    for (const id of [
+      "about",
+      "projects",
+      "photography",
+      "beyond",
+      "playground",
+      "living-room",
+      "board-games",
+      "books",
+      "steam",
+      "contact",
+      "home",
+    ]) {
+      await visit(id);
+      await fit(width + " " + id);
+    }
+    for (const path of [
+      "projects/ripple/",
+      "projects/interview/",
+      "projects/makan-mana/",
+      "explore/",
+      "404.html",
+    ]) {
+      await page.goto(origin + "/" + path);
+      await shown(".will-mark");
+      await shown("h1");
+      await fit(width + " " + path);
+      await click("[popovertarget=will-apps]");
+      await shown("#will-apps");
+      await esc();
+      if (path.startsWith("projects")) await shown(".case-next");
+    }
+    console.log("Theme, page and route checks passed", width);
+  }
+  await visit("home");
+  await dialog(".resume-button", "info-dialog");
+  await dialog(".curiosity-trigger", "curiosity-dialog");
+  await dialog(".byte-context-launch", "byte-chat");
+  await visit("projects");
+
+  for (const project of ["ripple", "interview", "makan-mana"]) {
+    const toggle = '[aria-controls="demo-' + project + '"]';
+    await click(toggle);
+    await shown("#demo-" + project);
+    await click(toggle);
+    await dialog('[data-project="' + project + '"]', "project-dialog");
+  }
+  await click('.filter[data-filter="web"]');
+  assert.equal(await page.locator("#project-grid .project-card").count(), 2);
+  await click('.filter[data-filter="all"]');
+  assert.equal(await page.locator("#project-grid .project-card").count(), 3);
+  await visit("beyond");
+  await click(".sport-play");
+  await shown(".sport-feedback");
+
+  await visit("playground");
+  await click("#cluster-step");
+  assert.match(
+    await page.locator(".cluster-summary").innerText(),
+    /step|settled/i,
+  );
+  await click("#cluster-new");
+  await click("#cluster-reset");
+  await click(".reaction-pad");
+  await click(".reaction-pad");
+  await click("#reaction-reset");
+  await visit("living-room");
+  await click('.room-doors a[href="#books"]');
+  await shown("#books.active");
+  await click('[data-view="compact"]');
+  await page.fill("#book-search", "Sherlock");
+  await click(".reading-book:visible");
+  await shown(".reading-summary[open]");
+  await esc();
+  await visit("steam");
+  await dialog("#steam-collection a.depth-surface", "video-game-dialog");
+  await visit("board-games");
+  for (let i = 0; i < 5; i++) {
+    await page.locator(".game-box").nth(i).click();
+    await shown("#shelf-dialog[open]");
+    assert.match(
+      await page.locator("#shelf-dialog a").first().getAttribute("href"),
+      /^https:\/\//,
+    );
+    await esc();
+  }
+  await visit("contact");
+  assert.ok(await page.locator('a[href^="mailto:"]').count());
+  // The portfolio has five empty photo slots. Exercise its viewer with existing local photos in this test tab only.
+  await page.route("**/collections-content.js*", async (r) => {
+    const response = await r.fetch();
+    await r.fulfill({
+      response,
+      body:
+        (await response.text()) +
+        "\nwindow.PORTFOLIO.photography[0].src='/assets/food.jpg';window.PORTFOLIO.photography[1].src='/assets/servers.jpg';",
+    });
+  });
+  await page.goto(origin + "/?viewer=fixture#photography");
+  await click(".gallery-feature [data-photo]");
+  await shown("#photo-lightbox[open]");
+  await page.keyboard.press("ArrowRight");
+  await page.waitForSelector('#photo-lightbox img[src$="servers.jpg"]');
+  await esc();
+  await click("#photo-filters button:nth-child(2)");
+  assert.deepEqual(errors, []);
+  console.log(
+    "Dialogs, guide, rooms, games, gallery, contact and project interactions passed.",
+  );
+} finally {
+  await browser?.close();
+  server.kill();
+}

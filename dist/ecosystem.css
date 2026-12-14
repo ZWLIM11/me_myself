@@ -1,0 +1,456 @@
+/* Mapping for the portfolio's chapter styles. Room props and illustrations keep their own materials. */
+html:root[data-will] {
+  --accent: var(--will-accent);
+  --surface: var(--panel);
+  --surface-2: var(--raised);
+  --ease: var(--will-ease);
+  --soft: var(--muted);
+  --gold: var(--ink);
+  --button-edge: var(--line);
+  --button-hover: var(--raised);
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-will] body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--will-ui);
+  font-variant-numeric: tabular-nums;
+}
+html[data-will]
+  body
+  :is(
+    button,
+    input,
+    textarea,
+    select,
+    .eyebrow,
+    .text-link,
+    .button,
+    .body-copy,
+    .hero-copy,
+    .header nav a,
+    .explore-menu summary,
+    .contact-links,
+    .page-sequence
+  ) {
+  font-family: var(--will-ui);
+}
+html[data-will]
+  body
+  :is(.page, .project-document, .explore-shell, main, dialog)
+  :is(h1, h2, h3, h1 em, h2 em, h1 span, h2 span) {
+  font-family: var(--will-display);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+html[data-will] body h1 em,
+html[data-will] body h2 em {
+  font-style: italic;
+}
+html[data-will] body :is(.header, .case-header, .explore-tools) {
+  background: var(--will-nav);
+  backdrop-filter: blur(18px);
+  color: var(--ink);
+  border-bottom: var(--will-border);
+  box-shadow: none;
+  gap: 12px;
+}
+html[data-will] body .header nav {
+  margin-left: 0;
+}
+html[data-will] body .header nav :is(a, .explore-menu summary) {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 450;
+}
+html[data-will]
+  body
+  .header
+  nav
+  :is(
+    a.active,
+    a:hover,
+    .explore-menu summary:hover,
+    .explore-menu summary.active
+  ) {
+  color: var(--ink);
+}
+html[data-will] body .header nav.open,
+html[data-will] body .explore-dropdown {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--will-shadow);
+  border: var(--will-border);
+}
+html[data-will] body .header .header-utilities .resume-button {
+  border: var(--will-border);
+  color: var(--ink);
+  padding: 9px 16px;
+  min-height: 42px;
+  font-size: 13px;
+}
+html[data-will] body .will-mark {
+  color: var(--ink);
+  font-family: var(--will-display);
+  margin: 0;
+}
+html[data-will] body .will-tools {
+  order: 2;
+}
+html[data-will] body .case-header .will-tools,
+html[data-will] body .explore-tools .will-tools {
+  margin-left: auto;
+}
+html[data-will] .explore-tools {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+html[data-will] body .will-footer {
+  font: 500 12px/1.6 var(--will-ui);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--will-gap);
+  margin: 0 7%;
+  padding: 24px 0 38px;
+  border-top: var(--will-border);
+  color: var(--muted);
+}
+html[data-will] .will-footer a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+html[data-will] .will-footer a:hover {
+  text-decoration: underline;
+}
+html[data-will] .will-footer span {
+  font: italic 18px var(--will-display);
+  letter-spacing: -0.03em;
+}
+/* Like the lake on WILL OS, the portrait is a dark photographic plate in every mode. */
+html[data-will] body .home-hero {
+  --ink: var(--will-paper);
+  --muted: #d2d3d6;
+  --bg: var(--will-night);
+  --accent: var(--will-paper);
+  --focus: #d5e3ff;
+  --line: #ffffff45;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+html[data-will] body .home-hero .hero-shade {
+  background:
+    linear-gradient(90deg, #090b10e8, #0b0c1180 38%, transparent 68%),
+    linear-gradient(0deg, #0a0b0d 0%, transparent 31%);
+}
+html[data-will] body #home-title,
+html[data-will] body #home-title .title-dot {
+  font-family: var(--will-display);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
+html[data-will] body #home-title {
+  font-size: clamp(72px, 9.4vw, 158px);
+  line-height: 1.02;
+}
+html[data-will] body .home-hero .eyebrow {
+  letter-spacing: 0.18em;
+  font-size: 10px;
+  color: var(--ink);
+}
+html[data-will] body .home-hero .hero-copy {
+  font-size: clamp(16px, 1.4vw, 21px);
+  line-height: 1.65;
+  color: var(--muted);
+}
+html[data-will]
+  body
+  :is(
+    .button,
+    .filter,
+    .explore-filters button,
+    .library-view button,
+    .contact-links a,
+    .transition-speed,
+    .cluster-lab button,
+    .reaction-lab button:not(.reaction-pad),
+    .game-controls button,
+    .mini-demo button
+  ) {
+  border-radius: var(--will-control);
+  border: var(--will-border);
+  box-shadow: none;
+  min-height: var(--will-hit);
+  color: var(--ink);
+  background: var(--panel);
+  transition:
+    background-color var(--will-fast),
+    transform var(--will-fast);
+}
+html[data-will]
+  body
+  :is(
+    .button.primary,
+    .filter.active,
+    .explore-filters [aria-pressed="true"],
+    .library-view [aria-pressed="true"],
+    .cluster-lab .button.primary
+  ) {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: transparent;
+}
+html[data-will]
+  body
+  :is(.button, .filter, .contact-links a, .explore-filters button):hover {
+  border-color: var(--muted);
+  box-shadow: var(--will-shadow);
+}
+html[data-will]
+  body
+  :is(
+    .project-card,
+    .explore-card,
+    .case-overview,
+    .case-written,
+    .photo-card,
+    .cluster-lab,
+    .reaction-lab,
+    .reading-note,
+    .mini-demo,
+    .library-controls,
+    .game-controls,
+    .collection-card,
+    .browse-controls
+  ) {
+  border-radius: var(--will-card);
+  background-color: var(--panel);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-will]
+  body
+  :is(
+    .case-overview,
+    .case-written,
+    .reading-note,
+    .mini-demo,
+    .library-controls,
+    .browse-controls
+  ) {
+  padding: var(--will-pad);
+}
+html[data-will]
+  body
+  :is(
+    input:not([type="range"], [type="radio"], [type="checkbox"]),
+    textarea,
+    select
+  ) {
+  color: var(--ink);
+  background: var(--will-field);
+  border: 1px solid var(--muted);
+  min-height: var(--will-hit);
+  border-radius: var(--will-control);
+  padding: 8px 12px;
+}
+html[data-will] body dialog:not(:fullscreen) {
+  border: var(--will-border);
+  border-radius: var(--will-dialog);
+  background-color: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--will-shadow);
+}
+html[data-will] body dialog::backdrop {
+  background: #090b10ba;
+  backdrop-filter: blur(6px);
+}
+html[data-will]
+  body
+  :is(.close-dialog, .byte-context-launch, .chat-suggestions button) {
+  color: var(--ink);
+  background: var(--panel);
+  border: var(--will-border);
+}
+html[data-will] body .byte-context-launch {
+  border-radius: var(--will-card);
+}
+html[data-will] body :is(.media-loading, .image-loading, #page-curtain) {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+html[data-will] body :focus-visible {
+  outline: var(--will-ring);
+  outline-offset: 3px;
+}
+html[data-will] body ::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+html[data-will] body .chapter-controls {
+  background: var(--bg);
+  color: var(--ink);
+  padding-bottom: 34px;
+  min-height: 114px;
+}
+@media (max-width: 1150px) {
+  html[data-will] .header .will-name {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  html[data-will] body :is(.header, .case-header) {
+    gap: 4px;
+    padding-inline: 4%;
+  }
+  html[data-will] body .header .header-utilities .resume-button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  html[data-will] body #home-title {
+    font-size: clamp(52px, 15vw, 82px);
+  }
+  html[data-will] body .home-hero .hero-shade {
+    background: linear-gradient(
+      180deg,
+      #0a0b0dfc 18%,
+      #0a0b0da8 40%,
+      transparent 65%,
+      #0a0b0d
+    );
+  }
+  html[data-will] body .home-hero .eyebrow {
+    font-size: 9px;
+    line-height: 1.7;
+  }
+  html[data-will] body .home-hero .hero-copy {
+    font-size: 16px;
+  }
+  html[data-will] body .home-hero .actions {
+    gap: 10px;
+  }
+  html[data-will] body .home-hero .actions :is(.button, .text-link) {
+    padding: 10px 12px;
+    font-size: 12px;
+    min-height: 44px;
+    gap: 8px;
+  }
+  html[data-will] body .will-footer {
+    padding-bottom: 48px;
+    gap: 16px;
+  }
+  html[data-will]
+    body
+    :is(
+      .case-overview,
+      .case-written,
+      .reading-note,
+      .mini-demo,
+      .library-controls,
+      .browse-controls
+    ) {
+    padding: 14px;
+  }
+}
+@media (max-width: 465px) {
+  html[data-will] body .header .header-utilities .resume-button span {
+    display: none;
+  }
+  html[data-will] body .header .will-toggle {
+    min-width: 38px;
+    padding: 6px;
+  }
+  html[data-will] body .case-header .text-link {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  html[data-will] body .header .header-utilities .resume-button {
+    font-size: 11px;
+    padding: 6px;
+    border: 0;
+  }
+  html[data-will] body .header .will-mark {
+    font-size: 17px;
+  }
+  html[data-will] body .header .will-toggle {
+    min-width: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-will] {
+    scroll-behavior: auto;
+  }
+}
+
+html[data-will] body .home-page::after {
+  background: none;
+}
+html[data-will] body .home-hero .text-link {
+  background: none;
+  border-radius: 0;
+  color: var(--ink);
+}
+html[data-will]
+  body
+  .cluster-controls
+  :is(label, output, #cluster-new, #cluster-reset) {
+  color: var(--ink);
+}
+html[data-will] body .cluster-controls :is(#cluster-new, #cluster-reset) {
+  padding: 6px 10px;
+}
+html[data-will] body .cluster-summary,
+html[data-will] body .cluster-explanation {
+  color: var(--muted);
+}
+html[data-will] body .reaction-lab {
+  padding: var(--will-pad);
+}
+html[data-will] body .reaction-pad:not([data-state="ready"]) {
+  background: var(--raised);
+}
+@media (min-width: 1151px) {
+  html[data-will] body .header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  html[data-will] body .header .header-utilities {
+    justify-self: end;
+  }
+  html[data-will] body .header .will-mark {
+    justify-self: start;
+  }
+}
+@media (min-width: 701px) {
+  html[data-will] body:has(.page.active) .chapter-controls {
+    padding-right: max(240px, 16vw);
+  }
+  html[data-will] body .will-footer {
+    padding-right: 166px;
+  }
+}
+@media (max-width: 700px) {
+  html[data-will] body .header .header-utilities {
+    gap: 3px;
+  }
+  html[data-will] body .home-page .hero-image {
+    background-size: auto 65%;
+    background-position: 75% 100%;
+  }
+  html[data-will] body .home-hero .actions .text-link {
+    background: #10131999;
+    box-shadow: none;
+    border-radius: var(--will-control);
+  }
+}
+@media (max-width: 380px) {
+  html[data-will] body .header .header-utilities {
+    gap: 0;
+  }
+}

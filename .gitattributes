@@ -1,0 +1,2 @@
+# The design mirror is checked byte for byte against WILL OS.
+dist/will/* text eol=lf
