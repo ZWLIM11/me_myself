@@ -1,5 +1,10 @@
 # Me-Myself changelog
 
+## Released · 14 December 2026
+
+The homepage layout and wording updates are live on Me-Myself 2fbf21b and WILL OS fa9f9b0.
+
+
 ## Interface and wording · 14 December 2026
 
 The homepage keeps both links clear of the TAR UMT details on wide, short screens. Both links are easier to tap. Project pages explain what each tool does, the gallery identifies unpublished series, and room labels are easier to read in Silver.

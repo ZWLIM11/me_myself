@@ -1,5 +1,8 @@
 # Me-Myself · WILL ecosystem
 
+Live on 14 December 2026 — Me-Myself 2fbf21b and WILL OS fa9f9b0. Production checks passed. See PROGRESS.md. The approval covered this release. Keep later production changes subject to approval. Carry this documentation forward with the next approved merge.
+
+
 ## Interface review · 14 December 2026
 
 The owner approved both production updates after the layout and wording checks pass. Keep the homepage text, actions and education in document flow. Run scripts/test-ecosystem.mjs with Chrome and WILL_TEST_ROOT pointing to the WILL OS checkout. Preserve the 13 viewport checks, including 701 px and 1707 × 793. Treat the earlier release notes below as history.
