@@ -57,8 +57,14 @@ document.addEventListener("DOMContentLoaded", () => {
     "Choose theme",
     "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 2v20",
   );
-  const footer = document.createElement("footer");
+  const footer = document.createElement(
+    document.querySelector("body > footer") ? "div" : "footer",
+  );
   footer.className = "will-footer";
+  if (footer.tagName === "DIV") {
+    footer.setAttribute("role", "navigation");
+    footer.setAttribute("aria-label", "WILL OS ecosystem");
+  }
   const back = document.createElement("a");
   back.textContent = "Part of the WILL OS ecosystem.";
   const tagline = document.createElement("span");

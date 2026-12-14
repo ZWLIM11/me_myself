@@ -1,6 +1,6 @@
 (() => {
   const pages=['home','about','projects','photography','beyond','playground','living-room','board-games','books','steam','contact'];
-  const labels=['Home','About','Projects','Photography','Beyond the Screen','Playground','Living Room','Board Games','Books','Steam Games','Contact'];
+  const labels=['Home','About','Projects','Photography','Beyond the Screen','Playground','Living Room','Board Games','Reading Room','Gaming Room','Contact'];
   const controls=document.querySelector('.chapter-controls');
   if(controls){
     // Replace the three different end-of-page treatments with one shared sequence.

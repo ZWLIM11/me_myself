@@ -67,6 +67,65 @@ try {
   await page.goto(origin + "/?will-theme=invalid#books");
   await shown("#books.active");
   assert.equal(await page.locator("html").getAttribute("data-will"), "Ivory");
+
+  // Check actual occupied space, including the wide, short viewport that clipped both links.
+  await visit("home");
+  for (const [width, height] of [
+    [320, 620],
+    [390, 844],
+    [600, 800],
+    [700, 680],
+    [701, 700],
+    [820, 700],
+    [1024, 768],
+    [1280, 580],
+    [1440, 900],
+    [1536, 714],
+    [1707, 793],
+    [1920, 890],
+    [2560, 1189],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => document.fonts.ready);
+    const bounds = await page.evaluate(() => {
+      const box = (s) => document.querySelector(s).getBoundingClientRect();
+      const hero = box(".home-hero"),
+        heading = box("#home-title"),
+        intro = box(".hero-copy"),
+        actions = box(".home-content .actions"),
+        education = box(".education");
+      return {
+        above: box(".header").bottom <= box(".home-content .eyebrow").top,
+        line:
+          heading.height <
+          1.5 *
+            parseFloat(
+              getComputedStyle(document.querySelector("#home-title")).fontSize,
+            ),
+        order:
+          heading.bottom <= intro.top &&
+          intro.bottom <= actions.top &&
+          actions.bottom + 16 <= education.top,
+        visible:
+          actions.bottom <= hero.bottom &&
+          education.bottom <= hero.bottom &&
+          actions.right <= hero.right,
+        links: [...document.querySelectorAll(".home-content .actions a")].every(
+          (a) => {
+            const r = a.getBoundingClientRect();
+            return (
+              r.height >= 44 &&
+              r.bottom <= education.top &&
+              r.right <= hero.right
+            );
+          },
+        ),
+      };
+    });
+    for (const [key, value] of Object.entries(bounds))
+      assert.ok(value, width + "x" + height + " " + key);
+  }
+  console.log("13 hero layout checks passed");
   for (const width of [320, 390, 820, 1440]) {
     await page.setViewportSize({ width, height: 880 });
     for (const theme of themes) {

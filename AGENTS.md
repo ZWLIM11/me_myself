@@ -1,5 +1,10 @@
 # Me-Myself · WILL ecosystem
 
+## Interface review · 14 December 2026
+
+The owner approved both production updates after the layout and wording checks pass. Keep the homepage text, actions and education in document flow. Run scripts/test-ecosystem.mjs with Chrome and WILL_TEST_ROOT pointing to the WILL OS checkout. Preserve the 13 viewport checks, including 701 px and 1707 × 793. Treat the earlier release notes below as history.
+
+
 Current release on 14 December 2026 is WILL OS f97280a and Me-Myself 3bc3868. The owner approved both merges and production deployments after preview testing. Earlier preview-only gates below are historical. See PROGRESS.md for live checks. Keep future production changes subject to approval.
 
 Me-Myself is the independent vanilla portfolio. WILL OS owns the visual contract. Read DESIGN_SYSTEM.md and PROGRESS.md before changes. Work on a feature branch. The owner approved isolated public previews only. Do not merge, overwrite production, purchase services or delete content without approval.

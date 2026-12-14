@@ -1,5 +1,10 @@
 # Me-Myself changelog
 
+## Interface and wording · 14 December 2026
+
+The homepage keeps both links clear of the TAR UMT details on wide, short screens. Both links are easier to tap. Project pages explain what each tool does, the gallery identifies unpublished series, and room labels are easier to read in Silver.
+
+
 ## Released · 14 December 2026
 
 WILL ecosystem v1 is live on Me-Myself 3bc3868 and WILL OS f97280a. Both Cloudflare builds and cross-site production checks passed.

@@ -6,7 +6,7 @@ const reduced=()=>window.portfolioMotion?.matches||matchMedia('(prefers-reduced-
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 const action=(text,fn)=>{const b=make('button',text,'text-link');b.type='button';b.addEventListener('click',fn);return b;};
 const slug=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const groups=[{room:'books',name:'Study',selector:'.study-shelves .reading-book',dialogs:['#book-dialog','.reading-summary']},{room:'board-games',name:'Play Room',selector:'.game-box',dialogs:['#shelf-dialog']},{room:'steam',name:'Gaming Room',selector:'#steam-collection>a',dialogs:['#video-game-dialog']}];
+const groups=[{room:'books',name:'Reading Room',selector:'.study-shelves .reading-book',dialogs:['#book-dialog','.reading-summary']},{room:'board-games',name:'Board Games',selector:'.game-box',dialogs:['#shelf-dialog']},{room:'steam',name:'Gaming Room',selector:'#steam-collection>a',dialogs:['#video-game-dialog']}];
 const items=groups.flatMap(g=>all(g.selector).map(card=>({group:g,card,title:card.querySelector('strong,h2').textContent.replace(/\s+/g,' ').trim()}))).map(i=>({...i,id:i.group.room+'--'+slug(i.title)}));
 let saved=new Set();try{const value=JSON.parse(localStorage.getItem('portfolio-picks')||'[]');if(Array.isArray(value))saved=new Set(value.filter(id=>items.some(i=>i.id===id)));}catch{}
 const feedback=make('p','','collection-feedback');feedback.setAttribute('role','status');$('#living-room').append(feedback);

@@ -61,7 +61,7 @@
     reset.onclick=()=>{input.value='';controls.querySelectorAll('select').forEach(s=>{s.selectedIndex=0;s.dispatchEvent(new Event('change',{bubbles:true}));});select.selectedIndex=0;select.dispatchEvent(new Event('change',{bubbles:true}));input.dispatchEvent(new Event('input',{bubbles:true}));sync();input.focus();};
     controls.addEventListener('change',sync);controls.addEventListener('input',sync);select.addEventListener('change',sync);sync();
   });
-  for(const [id,label] of Object.entries({books:'Study', 'board-games':'Play Room',steam:'Gaming Room'})){
+  for(const [id,label] of Object.entries({books:'Reading Room', 'board-games':'Board Games',steam:'Gaming Room'})){
     const page=document.getElementById(id);if(!page)continue;
     page.querySelectorAll('.room-return').forEach(a=>a.remove());
     const crumb=document.createElement('nav');crumb.className='room-breadcrumb';crumb.setAttribute('aria-label','Room location');

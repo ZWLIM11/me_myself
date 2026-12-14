@@ -10,9 +10,9 @@ window.PORTFOLIO.photography = [
 ];
 window.PORTFOLIO.skills = [
   {name:'Python',icon:'Py',projects:[],description:'Python for data exploration and building useful tools.'},
-  {name:'SQL',icon:'▤',projects:[],description:'A space for a SQL case study, queries, and a database walkthrough.'},
+  {name:'SQL',icon:'▤',projects:[],description:'Joining tables and summarising records to answer questions about a dataset.'},
   {name:'Machine Learning',icon:'◇',projects:[],description:'Exploring how models learn patterns from data.'},
-  {name:'Deep Learning',icon:'⌘',projects:[],description:'A space for a model walkthrough, experiments, and evaluation results.'},
+  {name:'Deep Learning',icon:'⌘',projects:[],description:'Exploring how neural networks learn from examples and how to evaluate their predictions.'},
   {name:'NLP',icon:'文',projects:['interview'],description:'Explore the language-processing workflow in RecruitView.'},
   {name:'Data Analysis',icon:'▥',projects:[],description:'Turning data into meaningful insights.'},
   {name:'Big Data',icon:'⌗',projects:[],description:'Exploring distributed data processing.'},
@@ -56,22 +56,22 @@ window.PORTFOLIO.projects.forEach(project => Object.assign(project, projectStori
 // Editorial summaries based on the portfolio's documented features; no measured outcomes claimed.
 Object.assign(window.PORTFOLIO.caseStudies.interview, {
  problem:'Interview responses can be difficult to review consistently when the useful evidence is buried in a long recording.',
- role:'Developing an interview-assessment project around speech-to-text and language-based review, with attention to how responses are presented for inspection.',
- approach:'Connect transcription, language-based feature extraction, and an assessment workflow so that a response can be examined in stages.',
- results:'Explore the live app and its workflow. This portfolio does not yet include accuracy benchmarks or an independent evaluation.',
+ role:'I worked on turning spoken answers into transcripts that reviewers can inspect alongside automated feedback.',
+ approach:'The app transcribes the recording, identifies language patterns and presents the feedback alongside the answer.',
+ results:'Try the live workflow with a sample answer. Accuracy has not been independently assessed.',
  lessons:'An assessment is more useful when a reviewer can inspect the evidence behind it. Automated feedback needs clear limits and human judgment.'
 });
 Object.assign(window.PORTFOLIO.caseStudies.ripple, {
  problem:'A passing lane can look open until a small change in a defender’s position changes the decision.',
- role:'Shaping an interactive football tactics tool and refining how visitors move players, explore passing options, and understand the feedback.',
- approach:'Use an interactive pitch to connect player positions, orientation, and passing-foot choices with inspectable passing recommendations.',
+ role:'I designed how visitors move players, compare passing options and read the feedback.',
+ approach:'The pitch updates passing recommendations as you change a player’s position, facing direction or passing foot.',
  results:'Move a defender into a passing lane in the live app, then compare the recommendation. This is an exploratory simulation, not a validated match predictor.',
- lessons:'A recommendation becomes easier to understand when the visitor can change an input and see why the output changes.'
+ lessons:'Changing one player’s position at a time makes it easier to see why the recommended pass changes.'
 });
 Object.assign(window.PORTFOLIO.caseStudies['makan-mana'], {
  problem:'Finding somewhere to eat and planning how to get there often means switching between lists, maps, reviews, and notes.',
- role:'Shaping the food-discovery and trip-planning flow, including distance groups, independent load-more controls, saved places, and phone-friendly browsing.',
+ role:'I organised restaurants by distance and made it possible to save places and plan a trip on a phone.',
  approach:'Connect nearby venue data with maps and itinerary planning. Link to reviews, menus, prices, and hours when those details are not available directly.',
  results:'Find a meal within a chosen radius, explore a distance group, and add a stop to a trip. Data coverage varies; external links help visitors verify details.',
- lessons:'Useful filters must reflect the data available. Clear distance groups and honest links to missing information are more helpful than controls that cannot deliver.'
+ lessons:'When opening hours or prices are missing, a link to the venue is more useful than a filter that hides it.'
 });

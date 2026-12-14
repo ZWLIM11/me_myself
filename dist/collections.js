@@ -3,14 +3,13 @@
   const data = window.PORTFOLIO;
   const e = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const url = value => {if(!value)return '';try{const u=new URL(value,location.href);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}};
-  const placeholder = (title,detail,kind='media') => `<div class="content-space ${kind}"><span class="space-icon" aria-hidden="true">${kind==='video'?'▷':'＋'}</span><strong>${e(title)}</strong><span>${e(detail)}</span><small>COMING SOON</small></div>`;
   window.portfolioPhotoStory=photo=>{
     const fields=[['Location',photo.location],['Date',photo.date],['The story',photo.story||photo.caption]].filter(([,value])=>value);
     return fields.length?`<details class="photo-story"><summary>Behind this photograph</summary>${fields.map(([label,value])=>`<p><strong>${e(label)}</strong><br>${e(value)}</p>`).join('')}</details>`:'';
   };
   function photoCard(photo) {
     const src=url(photo.src);
-    return `<${src?'button':'article'} class="photo-card" ${src?`data-photo="${e(photo.id)}" aria-label="Open ${e(photo.title)}"`:''}><div class="photo-frame photo-${e(photo.category.toLowerCase())}">${src?`<img src="${e(src)}" alt="${e(photo.alt||photo.title)}" loading="lazy">`:`<span class="photo-outline" aria-hidden="true">⌑</span><span class="photo-reserved">${e(photo.category.toUpperCase())}<small>PHOTOGRAPH COMING SOON</small></span>`}</div><div class="photo-caption"><strong>${e(photo.title)}</strong><span>${e(photo.location || photo.category)}</span></div></${src?'button':'article'}>`;
+    return `<${src?'button':'article'} class="photo-card" ${src?`data-photo="${e(photo.id)}" aria-label="Open ${e(photo.title)}"`:''}><div class="photo-frame photo-${e(photo.category.toLowerCase())}">${src?`<img src="${e(src)}" alt="${e(photo.alt||photo.title)}" loading="lazy">`:`<span class="photo-outline" aria-hidden="true">⌑</span><span class="photo-reserved">${e(photo.category.toUpperCase())}<small>Photography series</small></span>`}</div><div class="photo-caption"><strong>${e(photo.title)}</strong><span>${e(photo.location || photo.category)}</span></div></${src?'button':'article'}>`;
   }
   const skills = () => `<div class="tool-grid">${data.skills.map((skill,i)=>`<button class="tool-card" data-skill="${i}"><span aria-hidden="true">${e(skill.icon)}</span>${e(skill.name)}<span class="tool-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>`;
   document.querySelector('.skills-strip').outerHTML = `<section class="about-toolkit"><p class="eyebrow">SKILLS & TOOLS</p><h2>Explore my toolkit.</h2>${skills()}</section>`;
@@ -43,7 +42,7 @@
   }
   const renderPhotos=category=>{
     galleryPhotos=pool().filter(p=>category==='All'||p.category===category);
-    gallery.innerHTML=`<div class="gallery-feature" aria-live="polite"></div><div class="gallery-selection"><div class="gallery-toolbar"><span class="eyebrow">CONTACT SHEET</span><div><button class="gallery-prev" aria-label="Previous featured photograph">←</button><span class="gallery-count"></span><button class="gallery-next" aria-label="Next featured photograph">→</button></div></div><div class="gallery-rail">${galleryPhotos.map(photo=>`<button class="gallery-thumb" data-photo-select="${e(photo.id)}" aria-label="Feature ${e(photo.title)}" aria-pressed="false"><span class="thumb-visual photo-${e(photo.category.toLowerCase())}">${url(photo.src)?`<img src="${e(url(photo.src))}" alt="" loading="lazy">`:'<span aria-hidden="true">⌑</span>'}</span><span>${e(photo.category)}<small>${url(photo.src)?e(photo.title):'Coming soon'}</small></span></button>`).join('')}</div><p class="gallery-hint">Choose a frame to bring it into focus.</p></div>`;
+    gallery.innerHTML=`<div class="gallery-feature" aria-live="polite"></div><div class="gallery-selection"><div class="gallery-toolbar"><span class="eyebrow">CONTACT SHEET</span><div><button class="gallery-prev" aria-label="Previous featured photograph">←</button><span class="gallery-count"></span><button class="gallery-next" aria-label="Next featured photograph">→</button></div></div><div class="gallery-rail">${galleryPhotos.map(photo=>`<button class="gallery-thumb" data-photo-select="${e(photo.id)}" aria-label="Feature ${e(photo.title)}" aria-pressed="false"><span class="thumb-visual photo-${e(photo.category.toLowerCase())}">${url(photo.src)?`<img src="${e(url(photo.src))}" alt="" loading="lazy">`:'<span aria-hidden="true">⌑</span>'}</span><span>${e(photo.category)}<small>${e(photo.title)}</small></span></button>`).join('')}</div><p class="gallery-hint">${galleryPhotos.some(photo=>url(photo.src))?'Select a photograph to enlarge it.':'These are the themes I plan to photograph. No photos have been published yet.'}</p></div>`;
     if(galleryPhotos.length)selectPhoto(galleryPhotos.some(p=>p.id===selectedPhoto)?selectedPhoto:galleryPhotos[0].id);
     else {gallery.querySelector('.gallery-feature').innerHTML='<p>No photographs in this collection yet.</p>';gallery.querySelector('.gallery-count').textContent='00 / 00';gallery.querySelectorAll('.gallery-toolbar button').forEach(button=>button.disabled=true);}
   };
@@ -69,7 +68,7 @@
   const dialog=document.querySelector('#info-dialog');
   document.addEventListener('click',event=>{
     const tool=event.target.closest('[data-skill]');
-    if(tool){const skill=data.skills[Number(tool.dataset.skill)];const projects=data.projects.filter(p=>skill.projects.includes(p.id));document.querySelector('#info-content').innerHTML=`<p class="eyebrow">SKILLS & TOOLS</p><h2 id="info-title">${e(skill.name)}</h2><p>${e(skill.description)}</p>${projects.length?`<div class="skill-projects">${projects.map(p=>`<button data-open-related="${e(p.id)}">${e(p.title)} <span>↗</span></button>`).join('')}</div>`:placeholder('More work to share','A dedicated example will be added here.','compact')}`;dialog.showModal();}
+    if(tool){const skill=data.skills[Number(tool.dataset.skill)];const projects=data.projects.filter(p=>skill.projects.includes(p.id));document.querySelector('#info-content').innerHTML=`<p class="eyebrow">SKILLS & TOOLS</p><h2 id="info-title">${e(skill.name)}</h2><p>${e(skill.description)}</p>${projects.length?`<div class="skill-projects">${projects.map(p=>`<button data-open-related="${e(p.id)}">${e(p.title)} <span>↗</span></button>`).join('')}</div>`:''}`;dialog.showModal();}
     const related=event.target.closest('[data-open-related]');
     if(related){dialog.close();window.openPortfolioProject(related.dataset.openRelated);}
     const photo=event.target.closest('[data-photo]');
@@ -78,7 +77,7 @@
   window.renderProjectExtras = project => {
     const study=data.caseStudies[project.id]||{};
     const video=url(study.videoUrl);
-    const fields=[['problem','The problem'],['role','My contribution'],['approach','The approach'],['results','Results & evidence'],['lessons','What I learned']].filter(([key])=>study[key]?.trim());
+    const fields=[['problem','The problem'],['role','My contribution'],['approach','The approach'],['results','What to try and what to watch for'],['lessons','What I learned']].filter(([key])=>study[key]?.trim());
     const screens=(study.screenshots||[]).filter(s=>url(s.src));
     if(!video&&!fields.length&&!screens.length)return '';
     return `<section class="case-study"><p class="eyebrow">A CLOSER LOOK</p>${video?`<h3>See the project in action.</h3><video controls playsinline preload="none" ${url(study.videoPoster)?`poster="${e(url(study.videoPoster))}"`:''}><source src="${e(video)}">Your browser cannot play this video. <a href="${e(video)}">Open video</a></video>`:''}${fields.length?`<div class="case-grid">${fields.map(([key,title])=>`<article><h4>${title}</h4><p>${e(study[key])}</p></article>`).join('')}</div>`:''}${screens.length?`<h3>Screenshots & supporting material</h3><div class="case-screens">${screens.map(s=>`<figure><img src="${e(url(s.src))}" alt="${e(s.alt)}" loading="lazy" decoding="async"><figcaption>${e(s.caption||'')}</figcaption></figure>`).join('')}</div>`:''}</section>`;
@@ -89,5 +88,5 @@
   if(url(data.instagram)){instagram.href=url(data.instagram);instagram.target='_blank';instagram.rel='noopener noreferrer';}
   else instagram.addEventListener('click',()=>{document.querySelector('#info-content').innerHTML='<p class="eyebrow">OUTSIDE THE SCREEN</p><h2 id="info-title">Instagram coming soon.</h2><p>A link to my photography and everyday moments will be added here.</p>';dialog.showModal();});
   document.querySelector('.contact-links').append(instagram);
-  document.querySelector('#contact .eyebrow').textContent='04 / THE NEXT CHAPTER';
+
 })();
