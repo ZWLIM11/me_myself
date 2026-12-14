@@ -1,5 +1,10 @@
 # Me-Myself changelog
 
+## Released · 14 December 2026
+
+The private Gallery Manager and public Photography feed are live on Me-Myself 29c2ee0 and WILL OS ccb0e44.
+
+
 ## Photography · 14 December 2026
 
 The Photography page loads your published WILL OS photos when opened. Categories populate collections automatically. Thumbnails, captions, keyboard navigation and the full-screen viewer work with published photos.
