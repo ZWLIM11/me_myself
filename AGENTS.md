@@ -1,5 +1,9 @@
 # Me-Myself · WILL ecosystem
 
+## CY Uniform live · 23 December 2026 UTC
+
+The portfolio and the in-memory CY guest exercise shipped at 9e0504e. Carry docs/cy-uniform-release forward next time. Keep future production changes subject to separate approval.
+
 ## CY Uniform · 23 December 2026
 
 Keep /projects/cy-uniform/demo/ a standalone public exercise with fictional fixtures. Never give guests a real account, backend, customer data, staff link, storage or order submission. The case study links only to the public pilot shop and the browser demo. Regenerate covers with node scripts/build-project-covers.mjs and case studies with npm run build. Set WILL_TEST_ROOT to the WILL OS checkout with Playwright and run npm run test:cy and node scripts/test-ecosystem.mjs.
