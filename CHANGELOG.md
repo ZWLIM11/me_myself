@@ -1,5 +1,9 @@
 # Me-Myself changelog
 
+## Portfolio controls live · 23 December 2026 UTC
+
+Portfolio controls shipped at c95598d. Ten live files matched the tested artifacts. Chrome mobile emulation passed guest entry, quantity, price, reset, undo, proof and exit on the public site. The shop and staff system were unchanged.
+
 ## Project controls · 23 December 2026
 
 Made the guest demo the main CY Uniform action. Added quantity buttons, undo after reset, larger mobile actions and a selectable link when copying is blocked.

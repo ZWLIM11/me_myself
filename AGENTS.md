@@ -1,5 +1,9 @@
 # Me-Myself · WILL ecosystem
 
+## Portfolio controls live · 23 December 2026 UTC
+
+Portfolio controls released at c95598d. Carry forward docs/portfolio-actions-release. Obtain separate approval before future production changes.
+
 ## Project controls · 23 December 2026
 
 Generate all four case pages with npm run build. Keep the demo isolated. Preserve the native quantity constraints, one-level reset undo and exit cleanup. Stub the clipboard in tests. Use npm run test:cy with WILL_TEST_ROOT set to the WILL OS checkout.
