@@ -1,5 +1,9 @@
 # Me-Myself · WILL ecosystem
 
+## Mobile browser tests · 23 December 2026
+
+For npm run test:mobile set WILL_TEST_ROOT to the WILL OS checkout and optionally WILL_BROWSER to edge or webkit. WebKit requires the Playwright browser installed in the configured PLAYWRIGHT_BROWSERS_PATH. Keep the same-page keyboard focus assertion on all engines.
+
 ## Mobile portfolio live · 23 December 2026 UTC
 
 Mobile portfolio released at bb50015. Carry forward docs/portfolio-mobile-release. Obtain separate approval before future production changes.

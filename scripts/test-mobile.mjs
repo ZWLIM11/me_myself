@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const require = createRequire(
   resolve(process.env.WILL_TEST_ROOT || ".", "package.json"),
 );
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 const origin = "http://127.0.0.1:4653";
 const server = spawn(process.execPath, ["scripts/serve.mjs"], {
   env: { ...process.env, PORT: "4653" },
@@ -15,9 +15,12 @@ const server = spawn(process.execPath, ["scripts/serve.mjs"], {
 let browser;
 try {
   await once(server.stdout, "data");
-  browser = await chromium.launch({
-    channel: process.env.WILL_BROWSER === "edge" ? "msedge" : "chrome",
-  });
+  const useWebKit = process.env.WILL_BROWSER === "webkit";
+  browser = useWebKit
+    ? await webkit.launch()
+    : await chromium.launch({
+        channel: process.env.WILL_BROWSER === "edge" ? "msedge" : "chrome",
+      });
   const page = await browser.newPage({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -82,6 +85,17 @@ try {
   assert.equal(await page.locator("#project-grid .project-card").count(), 4);
   await toggle.tap();
   await tap('#main-navigation a[href="#projects"]');
+  // Touch on WebKit can leave focus on the document. Keyboard activation
+  // must always return focus to the toggle when the same page is selected.
+  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+  assert.equal(await nav.locator(":focus").count(), 0);
+  if (!useWebKit)
+    assert.equal(
+      await toggle.evaluate((el) => el === document.activeElement),
+      true,
+    );
+  await toggle.press("Enter");
+  await page.locator('#main-navigation a[href="#projects"]').press("Enter");
   assert.equal(
     await toggle.evaluate((el) => el === document.activeElement),
     true,

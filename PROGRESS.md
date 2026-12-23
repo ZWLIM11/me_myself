@@ -1,5 +1,11 @@
 # Me-Myself progress
 
+## Mobile browser tests · 23 December 2026
+
+Local test follow-up only. WebKit may leave focus on the page after touch activation. The test verifies that the menu closes without focus in hidden content, and that keyboard activation restores focus to the toggle. Chrome, Edge and WebKit passed. No production files changed.
+
+**Exact next action** · Carry test/mobile-webkit forward with the next approved development branch. Verify actual Safari touch behavior on a physical phone.
+
 ## Mobile portfolio live · 23 December 2026 UTC
 
 Owner-approved GitHub main bb50015b68e3d9de4ceda4038d7469025cb4d871 shipped via Cloudflare build 6c2732d0-91e8-4e80-9f11-f3d09a14d520. Version 61369329-c69c-45c9-a290-71cbe134a4a7 matched deployment e9d9699d-c71b-4326-836e-ccf07d20f924 at 100% traffic. All four changed production resources matched local artifacts. Mobile Chrome emulation verified the menu, project filtering, clearing results, next-page links, Back and reduced motion with no page errors.
