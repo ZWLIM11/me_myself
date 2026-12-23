@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Staff demo · CY Uniform · Lim Ziwei</title>
+    <link rel="stylesheet" href="/will/v1.css" />
+    <link rel="stylesheet" href="./desk.css" />
+    <script src="/theme.js"></script>
+    <script defer src="./desk.js"></script>
+  </head>
+  <body>
+    <header><a href="../">← CY Uniform</a><small>Staff demo</small></header>
+    <main>
+      <section id="welcome">
+        <img
+          src="/assets/cy-uniform-cover.svg"
+          width="1200"
+          height="800"
+          alt="Navy work apron with a gold CY monogram"
+        />
+        <div>
+          <small>Guest access</small>
+          <h1 tabindex="-1">Behind the order.</h1>
+          <p>
+            Step into the staff desk. Price a uniform order, review the artwork
+            and send the finished batch out for delivery.
+          </p>
+          <button class="action" id="enter">Continue as guest →</button>
+          <p class="hint">
+            Three fictional orders. No password or live account. Refresh or
+            leave the demo to start over.
+          </p>
+          <noscript>Enable JavaScript to try the demo.</noscript>
+        </div>
+      </section>
+      <section id="desk" hidden>
+        <div class="top">
+          <div>
+            <small>Guest · Sample orders only</small>
+            <h1 tabindex="-1">Order desk</h1>
+          </div>
+          <div class="tools">
+            <button id="reset">Reset demo</button
+            ><button id="exit">Exit demo</button>
+          </div>
+        </div>
+        <div class="board">
+          <div>
+            <div class="heading">
+              <h2>Orders</h2>
+              <span id="count"></span>
+            </div>
+            <div id="orders" role="group" aria-label="Sample orders"></div>
+          </div>
+          <div class="sheet" id="detail"></div>
+        </div>
+        <p id="notice" role="status"></p>
+        <p class="hint">
+          This practice desk runs in this tab. Prices are illustrative. Nothing
+          is sent to customers or the shop.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

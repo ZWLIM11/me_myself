@@ -254,6 +254,7 @@ try {
       "projects/ripple/",
       "projects/interview/",
       "projects/makan-mana/",
+      "projects/cy-uniform/",
       "explore/",
       "404.html",
     ]) {
@@ -274,7 +275,7 @@ try {
   await dialog(".byte-context-launch", "byte-chat");
   await visit("projects");
 
-  for (const project of ["ripple", "interview", "makan-mana"]) {
+  for (const project of ["ripple", "interview", "makan-mana", "cy-uniform"]) {
     const toggle = '[aria-controls="demo-' + project + '"]';
     await click(toggle);
     await shown("#demo-" + project);
@@ -282,9 +283,9 @@ try {
     await dialog('[data-project="' + project + '"]', "project-dialog");
   }
   await click('.filter[data-filter="web"]');
-  assert.equal(await page.locator("#project-grid .project-card").count(), 2);
-  await click('.filter[data-filter="all"]');
   assert.equal(await page.locator("#project-grid .project-card").count(), 3);
+  await click('.filter[data-filter="all"]');
+  assert.equal(await page.locator("#project-grid .project-card").count(), 4);
   await visit("beyond");
   await click(".sport-play");
   await shown(".sport-feedback");

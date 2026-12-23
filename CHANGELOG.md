@@ -1,5 +1,9 @@
 # Me-Myself changelog
 
+## CY Uniform · 23 December 2026
+
+Added CY Uniform to the portfolio with an illustrated case study, shop link and a guest practice desk. Visitors can quote, review artwork, check a sample batch and simulate dispatch without a password. Updated project discovery, filters, related links and Byte.
+
 ## Released · 14 December 2026
 
 The Ivory portfolio design and simpler chapter navigation are live on Me-Myself 2ef0ea2.

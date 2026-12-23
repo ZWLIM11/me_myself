@@ -1,5 +1,13 @@
 # Me-Myself progress
 
+## CY Uniform · 23 December 2026
+
+Added the fourth project, its original apron illustration, case study, Explore filter and guide entries. The public pilot shop returned 200. The portfolio links directly to the public shop and the standalone guest desk. No live staff or customer system changes.
+
+Passed npm run check, npm run build, npm test, 13 layout checks and Chrome portfolio tests at 320, 390, 820 and 1440px including gallery, chapter links and all four project dialogs. The CY browser suite passed in Chrome and Edge for accessibility, 320–1440px reflow, sample quotes, fulfillment, undo, reset, exit and data isolation. Worker dry run passed with no bindings. No physical phone tests.
+
+**Exact next action** · Use the approved GitHub main release and verify Cloudflare serves the tested project, guest desk and updated project list.
+
 ## Portfolio live · 14 December 2026
 
 GitHub main and Cloudflare production succeeded for Me-Myself 2ef0ea2. All 32 checked responses matched the tested build. Fresh desktop and mobile Chrome sessions opened in Ivory. Explore identity, the six shortcuts, browser Back and the Explore menu worked. Four themes passed handoff checks at 390, 820 and 1440 px, including the warmer local Ivory background. The gallery loaded from its public feed at 390 and 1440 px with no owner API requests. Signed-out manager and private images remained protected.

@@ -5,12 +5,13 @@
  const illustrations={
   ripple:'<svg viewBox="0 0 320 150" aria-hidden="true"><rect x="10" y="10" width="300" height="130" rx="8"/><path d="M160 10v130M45 110Q100 30 270 50"/><circle cx="45" cy="110" r="8"/><circle cx="270" cy="50" r="8"/><circle class="demo-defender" cx="155" cy="60" r="10"/><circle class="demo-ball" cx="45" cy="110" r="4"/></svg>',
   'makan-mana':'<svg viewBox="0 0 320 150" aria-hidden="true"><path d="M0 40h320M0 110h320M70 0v150M230 0v150M25 130L100 80 190 100 280 30"/><g class="demo-pins"><circle cx="100" cy="80" r="9"/><circle cx="190" cy="100" r="9"/><circle cx="280" cy="30" r="9"/></g></svg>',
+  'cy-uniform':'<div class="demo-transcript"><span>Quote</span><b>→</b><span>Artwork</span><b>→</b><span>Dispatch</span></div><a class="text-link" href="/projects/cy-uniform/demo/">Try staff demo ↗</a>',
   interview:'<div class="demo-transcript" aria-hidden="true"><span>Speak</span><b>→</b><span>Transcribe</span><b>→</b><span>Review</span></div>'
  };
  function previews(){grid?.querySelectorAll('.project-item:not([data-demo])').forEach(item=>{
   item.dataset.demo='ready';const id=item.querySelector('[data-project]').dataset.project;
   const panel=document.createElement('div');panel.className='mini-demo';panel.id='demo-'+id;panel.hidden=true;
-  panel.innerHTML=illustrations[id]+'<small>Illustrated preview · open the project to try the live app.</small>';
+  panel.innerHTML=id==='cy-uniform'?illustrations[id]:illustrations[id]+'<small>Illustrated preview · open the project to try the live app.</small>';
   const button=document.createElement('button');button.className='text-link demo-toggle';button.type='button';button.textContent='Preview interaction';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',panel.id);item.append(button,panel);
   let pinned=false;
   const show=on=>{panel.hidden=!on;button.setAttribute('aria-expanded',String(on));button.textContent=on?'Close preview':'Preview interaction';};

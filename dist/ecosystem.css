@@ -1021,3 +1021,26 @@ html[data-will]
   .curiosity-hint {
   letter-spacing: 0 !important;
 }
+
+/* Balance the four case studies while keeping topic filters compact. */
+@media (min-width: 761px) {
+  #project-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+  #projects .projects-intro { margin-block: 28px; }
+  #projects .filter-row { margin-bottom: 16px; }
+}
+@media (min-width: 1320px) {
+  #project-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+#project-grid .project-image:has(img[src$="-cover.svg"]) {
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+html[data-will] body:has(.project-document .case-cover[src$="cy-uniform-cover.svg"]) {
+  background-image: none;
+}

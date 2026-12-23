@@ -5,7 +5,7 @@ const sandbox={window:{}};
 vm.runInNewContext(readFileSync(new URL('../dist/byte-guide-model.js',import.meta.url),'utf8'),sandbox);
 const reply=sandbox.window.getByteReply;
 for(const [question,href] of [
-  ['Show me Ripple','/projects/ripple/'],['football tactics','/projects/ripple/'],
+  ['Show me CY Uniform','/projects/cy-uniform/'],['Show me Ripple','/projects/ripple/'],['football tactics','/projects/ripple/'],
   ['Where is Makan Mana?','/projects/makan-mana/'],['plan a trip','/projects/makan-mana/'],
   ['AI interview','/projects/interview/'],['show travel photos','#photography'],
   ['What does Ziwei study?','#about'],['How can I contact him?','#contact'],

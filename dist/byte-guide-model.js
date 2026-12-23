@@ -7,7 +7,7 @@
     {match:/\b(resume|résumé|cv)\b/i,text:'The full résumé has not been added to the site. Contact Ziwei to request a copy.',label:'Contact Ziwei',href:'#contact'},
     {match:/\b(contact|email|gmail|hire|hiring|internship|collaborat\w*|jobstreet|reach)\b/i,text:'Ziwei welcomes meaningful collaborations and interesting projects. The Contact page has Gmail, JobStreet, GitHub, Instagram, and a copy-email button.',label:'Let’s connect',href:'#contact'},
     {match:/\b(about|ziwei|who|education|student|skills?|tools?|python|sql|learn|interests?)\b/i,text:'Lim Ziwei is a Data Science student at TAR UMT in Malaysia. His interests include building useful tools, football, photography, games, and exploring new places.',label:'Meet Ziwei',href:'#about'},
-    {match:/\b(projects?|work|builds?|demo|apps?|challenge)\b/i,text:'There are three projects to explore: RecruitView, Ripple, and Makan Mana. Click a cover to see its details, a small challenge, and the live-app link.',label:'Explore the projects',href:'#projects'},
+    {match:/\b(projects?|work|builds?|demo|apps?|challenge)\b/i,text:'Explore RecruitView, Ripple, Makan Mana and CY Uniform. Choose a cover to see the story behind each project and try it.',label:'Explore the projects',href:'#projects'},
     {match:/\b(home|start|beginning)\b/i,text:'Back to the introduction—a little curiosity is a good place to start.',label:'Go home',href:'#home'},
     {match:/\b(hi|hello|hey|byte|help)\b/i,text:'Hi, I’m Byte. I can help you explore Ziwei’s projects, interests, photography, and contact details. What catches your eye?',label:'Browse projects',href:'#projects'}
   ];
@@ -24,6 +24,7 @@
     if(/playground|experiment|reaction|reflex|clustering/i.test(text))return {text:'Try grouping sample data or test your timing in the Playground. Each experiment has a reset control.',label:'Visit Playground',href:'#playground'};
     if(/beyond|badminton|volleyball|hobb(y|ies)|sports/i.test(text))return {text:'Beyond the Screen explores badminton, volleyball, football, photography, games, and new places.',label:'Go beyond the screen',href:'#beyond'};
     if(/\b(photos?|pictures?|photography)\b/i.test(text)&&/\b(travel|food)\b/i.test(text))return {...answers[3]};
+    if(/\b(cy[ -]?uniforms?|uniforms?|workwear|aprons?)\b/i.test(text))return {text:'CY Uniform helps restaurant teams compare workwear, preview branding and request a quote.',label:'Explore CY Uniform',href:'/projects/cy-uniform/'};
     const result=answers.find(answer=>answer.match.test(text));
     return result?{text:result.text,label:result.label,href:result.href}:{text:'I’m a local portfolio guide, so I can only answer questions about this site. Try “Show me Ripple”, “What does Ziwei study?”, or “How can I contact him?”',label:'Explore projects',href:'#projects'};
   };

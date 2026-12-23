@@ -18,14 +18,14 @@ window.PORTFOLIO.skills = [
   {name:'Big Data',icon:'⌗',projects:[],description:'Exploring distributed data processing.'},
   {name:'Web / App',icon:'</>',projects:[],description:'You’re exploring this portfolio: responsive layouts, interactive galleries, and accessible browser interactions.'}
 ];
-window.PORTFOLIO.caseStudies = Object.fromEntries(['interview','ripple','makan-mana'].map(id => [id, {
+window.PORTFOLIO.caseStudies = Object.fromEntries(window.PORTFOLIO.projects.map(({id}) => [id, {
   previewVideoUrl:'', videoUrl:'', videoPoster:'', demoUrl:'', screenshots:[],
   problem:'', role:'', approach:'', results:'', lessons:''
 }]));
 window.PORTFOLIO.caseStudies.interview.demoUrl = 'https://ai-int.notait.com';
 window.PORTFOLIO.caseStudies.ripple.demoUrl = 'https://ripple.limziwei2004.workers.dev/';
 window.PORTFOLIO.caseStudies['makan-mana'].demoUrl = 'https://makan-mana.limziwei2004.workers.dev/';
-window.PORTFOLIO.skills.find(skill => skill.name === 'Web / App').projects = ['ripple', 'makan-mana'];
+window.PORTFOLIO.skills.find(skill => skill.name === 'Web / App').projects = ['ripple', 'makan-mana', 'cy-uniform'];
 window.PORTFOLIO.skills.find(skill => skill.name === 'Web / App').description = 'Explore interactive football analysis, nearby food discovery, and map-based trip planning.';
 
 // Add verified entries here. Empty sections are hidden on the public website.
@@ -48,6 +48,7 @@ window.PORTFOLIO.photoCollections = [
 
 // Photo note: add a short personal memory to note; a hover/tap flip appears once src and note are filled.
 const projectStories = {
+  'cy-uniform': {inspiration:'Helping a restaurant choose workwear for a whole team in one place.', challenge:'Compare two styles for a team of 20. Which one meets the minimum order?'},
   interview: {inspiration:'Exploring how language technology can make interview responses easier to review and understand.', challenge:'What could you learn from the way you answer an interview question?'},
   ripple: {inspiration:'Connecting an interest in football with a question: what changes when one player moves into a passing lane?', challenge:'Can you close a passing lane with just one defender?'},
   'makan-mana': {inspiration:'Turning an everyday question—where should we eat?—into a useful way to discover places and plan a day out.', challenge:'Find a nearby meal and build a small trip around it.'}
@@ -74,4 +75,13 @@ Object.assign(window.PORTFOLIO.caseStudies['makan-mana'], {
  approach:'Connect nearby venue data with maps and itinerary planning. Link to reviews, menus, prices, and hours when those details are not available directly.',
  results:'Find a meal within a chosen radius, explore a distance group, and add a stop to a trip. Data coverage varies; external links help visitors verify details.',
  lessons:'When opening hours or prices are missing, a link to the venue is more useful than a filter that hides it.'
+});
+
+Object.assign(window.PORTFOLIO.caseStudies['cy-uniform'], {
+ demoUrl:'https://cy-memoire-pilot.onrender.com/shop/cy/',
+ problem:'Choosing a shirt is simple. Ordering for a whole team means checking sizes, minimum quantities, branding and artwork before anyone starts sewing.',
+ role:'I built the catalogue and the ordering flow, from the first garment preview to quote and artwork approval.',
+ approach:'The lookbook lets buyers narrow the choices by budget, collection and quantity. A preview shows how branding might look. The buyer can then review the quote and final artwork separately.',
+ results:'Try comparing aprons and shirts for a team of 20. Check the minimum quantities and preview a name. This is a live pilot, so there is no need to submit an order to explore it.',
+ lessons:'A quick preview helps people choose a design. Keeping the final artwork approval separate makes it clear what will actually go into production.'
 });
