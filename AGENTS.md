@@ -1,5 +1,9 @@
 # Me-Myself · WILL ecosystem
 
+## Mobile navigation · 23 December 2026
+
+Keep mobile overrides in dist/mobile.css. Use npm run test:mobile with WILL_TEST_ROOT and optional WILL_BROWSER=edge to cover menu focus, history, rapid filters and reduced motion. Retain synchronous navigation and respect both motion settings.
+
 ## Portfolio controls live · 23 December 2026 UTC
 
 Portfolio controls released at c95598d. Carry forward docs/portfolio-actions-release. Obtain separate approval before future production changes.

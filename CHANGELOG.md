@@ -1,5 +1,9 @@
 # Me-Myself changelog
 
+## Mobile navigation · 23 December 2026
+
+Added full-width phone navigation, larger page links and simpler project browsing. Aligned page, menu and filter feedback and made touch targets easier to use.
+
 ## Portfolio controls live · 23 December 2026 UTC
 
 Portfolio controls shipped at c95598d. Ten live files matched the tested artifacts. Chrome mobile emulation passed guest entry, quantity, price, reset, undo, proof and exit on the public site. The shop and staff system were unchanged.

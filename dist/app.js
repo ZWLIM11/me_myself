@@ -17,7 +17,33 @@
   const escape = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl = value => { if (!value) return ''; try { const url = new URL(value, location.href); return ['http:', 'https:'].includes(url.protocol) ? url.href : ''; } catch { return ''; } };
 
-  function closeMenu() { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Open navigation'); }
+  function closeMenu() {
+    if (!nav.classList.contains('open')) return;
+    const restoreFocus=nav.contains(document.activeElement);
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', 'Open navigation');
+    if (restoreFocus) menu.focus({preventScroll:true});
+  }
+  // A short entrance only. The destination is ready on the first frame.
+  const entrances = new WeakMap();
+  function reveal(element, offset=0) {
+    entrances.get(element)?.cancel();
+    if (reduceMotion.matches || !element.animate) return;
+    const start={opacity:.76}, end={opacity:1};
+    if (offset) {
+      start.transform='translateY('+offset+'px)';
+      end.transform='translateY(0)';
+    }
+    const animation = element.animate([start,end],{
+      duration:150, easing:'cubic-bezier(.22,1,.36,1)'
+    });
+    entrances.set(element, animation);
+    animation.finished.catch(()=>{}).finally(()=>{
+      if (entrances.get(element)===animation) entrances.delete(element);
+    });
+    return animation;
+  }
   // Commit the destination synchronously. A later click always wins, even mid-fade.
   let fade;
   history.scrollRestoration='manual';
@@ -50,8 +76,8 @@
     document.dispatchEvent(new CustomEvent('portfolio:pagechange'));
     if(initial)return;
     const finish=()=>document.dispatchEvent(new CustomEvent('portfolio:transitionend'));
-    if(reduceMotion.matches||!page.animate) {finish();return;}
-    const active=page.animate([{opacity:.55},{opacity:1}],{duration:150,easing:'ease-out'});
+    const active=reveal(page);
+    if (!active) {finish();return;}
     fade=active;
     active.finished.then(()=>{
       if(fade===active){fade=undefined;finish();}
@@ -68,9 +94,25 @@
     showPage(id);
   });
   window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
-  menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');if(open)nav.querySelector('a')?.focus({preventScroll:true}); });
+  menu.addEventListener('click', () => {
+    if (nav.classList.contains('open')) return closeMenu();
+    nav.classList.add('open');
+    menu.setAttribute('aria-expanded','true');
+    menu.setAttribute('aria-label','Close navigation');
+    nav.scrollTop=0;
+    nav.querySelector('a')?.focus({preventScroll:true});
+    reveal(nav,-5);
+  });
+  document.addEventListener('focusin',event=>{
+    if(!nav.contains(event.target) && event.target!==menu) closeMenu();
+  });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('open')) {closeMenu();menu.focus();} });
   document.addEventListener('click', event => { if (!event.target.closest('.header nav, .menu-toggle')) closeMenu(); });
+
+  document.addEventListener('click',event=>{
+    if (event.target.closest('#photo-filters [data-photo-filter]'))
+      reveal(document.querySelector('#photo-gallery'));
+  });
 
   function renderProjects(filter = 'all') {
     projectVisit.filter=filter;
@@ -82,6 +124,7 @@
   document.querySelectorAll('.filter[data-filter]').forEach(button => button.addEventListener('click', () => {
     document.querySelectorAll('.filter[data-filter]').forEach(b => { const active = b === button; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
     renderProjects(button.dataset.filter);
+    reveal(grid);
   }));
   function openProject(id) {
     const p = config.projects.find(p => p.id === id); if (!p) return;

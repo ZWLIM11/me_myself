@@ -1,5 +1,13 @@
 # Me-Myself progress
 
+## Mobile navigation · 23 December 2026
+
+Phone navigation, portfolio actions, section links, photo filters, contact actions and the project list now fit smaller displays. Page changes commit immediately and transitions respect both motion switches. Fixed focus when the active page is reselected and when tabbing away from the menu.
+
+Passed syntax checks, build, interaction, photo and guide tests, Chrome and Edge touch and CY suites, 13 portfolio layouts, theme and route checks, gallery and dialog regression checks and Wrangler dry run. Tested emulated phones only. No blockers.
+
+**Exact next action** · Publish this approved commit via main and check the deployed files and phone navigation on Cloudflare.
+
 ## Portfolio controls live · 23 December 2026 UTC
 
 Owner-approved GitHub main c95598d738907781c2d02ee842570170859d1aec shipped via Cloudflare build 4d355ed4-4e2c-4a93-8e7c-1f53a3915581. Version 2490241b-b962-4e25-b2f4-a0c7b5794805 matched deployment e5508593-59e8-4b05-8136-c3ea090750a7 at 100% traffic. Ten live files matched the tested artifacts. Chrome mobile emulation passed guest entry, quantity, price, reset, undo, proof and exit on the public site. The shop and staff system were unchanged.

@@ -1,0 +1,165 @@
+import { createRequire } from "node:module";
+import { resolve } from "node:path";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import assert from "node:assert/strict";
+const require = createRequire(
+  resolve(process.env.WILL_TEST_ROOT || ".", "package.json"),
+);
+const { chromium } = require("playwright");
+const origin = "http://127.0.0.1:4653";
+const server = spawn(process.execPath, ["scripts/serve.mjs"], {
+  env: { ...process.env, PORT: "4653" },
+  stdio: ["ignore", "pipe", "inherit"],
+});
+let browser;
+try {
+  await once(server.stdout, "data");
+  browser = await chromium.launch({
+    channel: process.env.WILL_BROWSER === "edge" ? "msedge" : "chrome",
+  });
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: "no-preference",
+  });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.route("**/*", (route) =>
+    route
+      .request()
+      .url()
+      .startsWith(origin + "/")
+      ? route.continue()
+      : route.abort(),
+  );
+  const tap = (selector) => page.locator(selector).first().tap();
+  const nav = page.locator("#main-navigation");
+  const toggle = page.locator(".menu-toggle");
+  const fit = async () =>
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      page.url(),
+    );
+  await page.goto(origin + "/#home");
+  await page.evaluate(() => {
+    const animate = Element.prototype.animate;
+    window.entries = [];
+    Element.prototype.animate = function (...args) {
+      if (
+        this.id === "main-navigation" ||
+        this.id === "project-grid" ||
+        this.id === "photo-gallery" ||
+        this.classList.contains("page")
+      )
+        window.entries.push([this.id, args[1].duration]);
+      return animate.apply(this, args);
+    };
+  });
+  await toggle.tap();
+  await tap('#main-navigation a[href="#projects"]');
+  await page.locator("#projects.active").waitFor();
+  assert.equal(await nav.isVisible(), false);
+  await tap('[data-filter="web"]');
+  await tap('[data-filter="ai"]');
+  assert.deepEqual(await page.evaluate(() => window.entries), [
+    ["main-navigation", 150],
+    ["projects", 150],
+    ["project-grid", 150],
+    ["project-grid", 150],
+  ]);
+  assert.equal(
+    await page
+      .locator('.filter[aria-pressed="true"][data-filter="ai"]')
+      .count(),
+    1,
+  );
+  await tap(".project-results button");
+  assert.equal(await page.locator("#project-grid .project-card").count(), 4);
+  await toggle.tap();
+  await tap('#main-navigation a[href="#projects"]');
+  assert.equal(
+    await toggle.evaluate((el) => el === document.activeElement),
+    true,
+  );
+  await tap('.page-sequence a[href="#photography"]');
+  await tap("#photo-filters button:nth-child(2)");
+  assert.deepEqual(await page.evaluate(() => window.entries.at(-1)), [
+    "photo-gallery",
+    150,
+  ]);
+  await page.goBack();
+  await page.locator("#projects.active").waitFor();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.evaluate(() => {
+    window.entries = [];
+  });
+  await tap('.page-sequence a[href="#photography"]');
+  await page.locator("#photography.active").waitFor();
+  await page.goBack();
+  await page.locator("#projects.active").waitFor();
+  await toggle.tap();
+  await page.keyboard.press("Escape");
+  assert.equal(await nav.isVisible(), false);
+  assert.deepEqual(await page.evaluate(() => window.entries), []);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await tap("#motion-toggle");
+  await toggle.tap();
+  await tap('#main-navigation a[href="#about"]');
+  assert.deepEqual(await page.evaluate(() => window.entries), []);
+  for (const width of [320, 390, 600, 760]) {
+    await page.setViewportSize({ width, height: width === 320 ? 500 : 844 });
+    for (const id of [
+      "about",
+      "projects",
+      "photography",
+      "contact",
+      "living-room",
+      "books",
+    ]) {
+      await page.goto(origin + "/#" + id);
+      await page.locator("#" + id + ".active").waitFor();
+      await fit();
+      assert.ok(
+        await page
+          .locator(".page-sequence a:visible")
+          .evaluateAll(
+            (links) =>
+              links.length > 0 &&
+              links.every(
+                (el) =>
+                  el.getBoundingClientRect().height >= 44 &&
+                  el.scrollWidth <= el.clientWidth + 1,
+              ),
+          ),
+        id + " " + width,
+      );
+      if (id === "projects")
+        assert.ok((await page.locator("#project-grid").boundingBox()).y < 560);
+    }
+    await toggle.tap();
+    await tap(".explore-menu summary");
+    await tap('.explore-menu a[href="#photography"]');
+    await page.locator("#photography.active").waitFor();
+    await fit();
+    assert.ok(
+      await page
+        .locator("#photo-filters button")
+        .evaluateAll(
+          (buttons) =>
+            buttons.length > 0 && buttons.every((b) => b.offsetHeight >= 44),
+        ),
+    );
+  }
+  assert.deepEqual(errors, []);
+  console.log(
+    "Touch menus, filters, keyboard focus, history, reduced motion and mobile layouts passed.",
+  );
+} finally {
+  await browser?.close();
+  server.kill();
+}
