@@ -225,7 +225,7 @@ input[type="checkbox"] {
     serif;
 }
 @media (hover: hover) and (pointer: fine) {
-  button:enabled:hover,
+  button:enabled:not(.action):hover,
   #orders button:hover {
     border-color: var(--ink);
     background: var(--raised);
@@ -315,5 +315,116 @@ input[type="checkbox"] {
   }
   dl div {
     padding-block: 8px;
+  }
+}
+
+.tools button,
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+}
+.action span,
+#restore span,
+#reset span {
+  font: 1.2rem/1 var(--will-ui);
+}
+.action span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.action {
+  padding: 10px 12px 10px 20px;
+}
+#restore {
+  border-color: var(--ink);
+}
+#exit {
+  background: transparent;
+}
+#detail .tools {
+  padding-top: 6px;
+}
+.stepper {
+  display: inline-grid;
+  grid-template-columns: 44px minmax(58px, 4em) 44px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  padding: 3px;
+  gap: 3px;
+}
+.stepper button {
+  font-size: 1.3rem;
+  padding: 0;
+  touch-action: manipulation;
+}
+.stepper input {
+  padding: 0 2px;
+  width: 100%;
+  text-align: center;
+  border: none;
+  appearance: textfield;
+}
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.stepper :focus-visible {
+  outline-offset: -2px;
+}
+.stepper input[aria-invalid="true"] {
+  text-decoration: underline wavy;
+}
+#total {
+  font-size: 1.2rem;
+}
+button:enabled:active {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .action:enabled:hover {
+    background: color-mix(in srgb, var(--ink) 88%, var(--bg));
+    box-shadow: var(--will-shadow);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .action span {
+    transition: transform var(--will-fast) var(--will-ease);
+  }
+  .action:enabled:hover span {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 580px) {
+  .top .tools {
+    width: 100%;
+    gap: 8px;
+  }
+  .top button {
+    flex: 1;
+    padding: 8px;
+    gap: 5px;
+    font-size: 0.92rem;
+  }
+  .sheet .tools {
+    gap: 8px;
+  }
+  .sheet .tools button,
+  #welcome button {
+    width: 100%;
+  }
+  .sheet .action,
+  #welcome .action {
+    justify-content: space-between;
   }
 }

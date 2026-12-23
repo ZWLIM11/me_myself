@@ -56,7 +56,56 @@ try {
     .locator('a[href="https://cy-memoire-pilot.onrender.com/shop/cy/"]')
     .filter({ hasText: "Visit pilot shop" })
     .waitFor();
+  const primary = page.locator(".case-actions .primary");
+  assert.equal(await primary.count(), 1);
+  assert.equal(
+    await primary.getAttribute("href"),
+    "/projects/cy-uniform/demo/",
+  );
   await shot("case");
+  // Stub copy for both outcomes without reading or overwriting the system clipboard.
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async () => {
+          throw new Error("denied");
+        },
+      },
+    }),
+  );
+  const copy = page.getByRole("button", { name: "Copy project link" });
+  await copy.click();
+  const field = page.locator("#share-fallback input");
+  await field.waitFor();
+  assert.ok(
+    await field.evaluate(
+      (el) =>
+        document.activeElement === el &&
+        el.selectionEnd === el.value.length &&
+        el.selectionStart === 0,
+    ),
+  );
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async (text) => {
+      document.body.dataset.copied = text;
+    };
+  });
+  await copy.click();
+  assert.equal(
+    await page.locator("body").getAttribute("data-copied"),
+    "https://me-myself.limziwei2004.workers.dev/projects/cy-uniform/",
+  );
+  assert.ok(await field.isHidden());
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 930 });
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    if (width === 390) await shot("case-phone");
+  }
   page.on("request", (r) => requests.push([r.url(), r.method()]));
   await page.getByRole("link", { name: /Try staff demo/ }).click();
   await page.waitForURL(origin + "/projects/cy-uniform/demo/");
@@ -83,6 +132,29 @@ try {
   const storage = await page.evaluate(() =>
     JSON.stringify([localStorage, sessionStorage]),
   );
+  const qty = page.locator("#qty");
+  await page.getByRole("button", { name: "Increase quantity" }).press("Enter");
+  assert.equal(await page.locator("#total").textContent(), "RM 1,200");
+  await page.getByRole("button", { name: "Decrease quantity" }).press("Space");
+  assert.equal(await page.locator("#total").textContent(), "RM 1,152");
+  await qty.fill("1");
+  assert.ok(await page.locator("#decrease").isDisabled());
+  await qty.fill("500");
+  assert.ok(await page.locator("#increase").isDisabled());
+  await tap("reset");
+  assert.equal(await qty.inputValue(), "24");
+  await tap("restore");
+  assert.equal(await qty.inputValue(), "500");
+  await page.locator("#orders button").last().click();
+  await tap("packed");
+  await tap("reset");
+  await tap("restore");
+  assert.ok(await page.locator("#packed").isChecked());
+  assert.ok(await page.locator("#advance").isEnabled());
+  await tap("reset");
+  await tap("increase");
+  assert.ok(await page.locator("#restore").isHidden());
+  await tap("decrease");
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 864 });
     await fit();
@@ -90,6 +162,8 @@ try {
     for (const value of ["0", "501", "1.5", ""]) {
       await page.locator("#qty").fill(value);
       assert.ok(await page.locator("#advance").isDisabled());
+      assert.ok(await page.locator("#increase").isDisabled());
+      assert.ok(await page.locator("#decrease").isDisabled());
     }
     await page.locator("#qty").fill("25");
     assert.equal(await page.locator("#total").textContent(), "RM 1,200");
@@ -107,13 +181,19 @@ try {
     await tap("next");
     assert.match(await page.locator("#detail h2").textContent(), /Olive Lane/);
     await tap("reset");
+    await tap("restore");
+    assert.match(await page.locator("#detail h2").textContent(), /Olive Lane/);
+    assert.equal(await page.locator("#count").textContent(), "1 of 3 complete");
+    await tap("reset");
   }
   await page.locator("#orders button").last().click();
   await tap("packed");
   await tap("advance");
   await tap("advance");
+  await tap("reset");
   await tap("exit");
   await tap("enter");
+  assert.ok(await page.locator("#restore").isHidden());
   assert.equal(await page.locator("#count").textContent(), "0 of 3 complete");
   assert.equal(
     await page.evaluate(() => JSON.stringify([localStorage, sessionStorage])),

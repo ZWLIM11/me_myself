@@ -1,5 +1,9 @@
 # Me-Myself · WILL ecosystem
 
+## Project controls · 23 December 2026
+
+Generate all four case pages with npm run build. Keep the demo isolated. Preserve the native quantity constraints, one-level reset undo and exit cleanup. Stub the clipboard in tests. Use npm run test:cy with WILL_TEST_ROOT set to the WILL OS checkout.
+
 ## CY Uniform live · 23 December 2026 UTC
 
 The portfolio and the in-memory CY guest exercise shipped at 9e0504e. Carry docs/cy-uniform-release forward next time. Keep future production changes subject to separate approval.

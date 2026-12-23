@@ -44,6 +44,19 @@
   ];
   let orders = [],
     selection = 0;
+  let snapshot = null;
+  function clearReset() {
+    snapshot = null;
+    get("restore").hidden = true;
+    get("reset").hidden = false;
+  }
+  function stepper(units) {
+    return `<span class="stepper">
+      <button type="button" id="decrease" aria-label="Decrease quantity" aria-controls="qty">−</button>
+      <input id="qty" inputmode="numeric" type="number" min="1" max="500" step="1" required value="${units}">
+      <button type="button" id="increase" aria-label="Increase quantity" aria-controls="qty">+</button>
+    </span>`;
+  }
   const total = (o) => o.units * (o.price + 6);
   function render() {
     const o = orders[selection];
@@ -78,34 +91,57 @@
     <ol>${steps.map((label, i) => "<li " + (i === o.stage ? 'aria-current="step"' : i < o.stage ? 'class="past"' : "") + ">" + label + "</li>").join("")}</ol>
     <p>${instructions[o.stage]}</p>
     <dl><div><dt>Garment + embroidery</dt><dd>${rm(o.price)} + RM 6 each</dd></div>
-    <div><dt>${o.stage === 0 ? '<label for="qty">Quantity</label>' : "Quantity"}</dt><dd>${o.stage === 0 ? '<input id="qty" type="number" min="1" max="500" required value="' + o.units + '">' : o.units}</dd></div>
+    <div><dt>${o.stage === 0 ? '<label for="qty">Quantity</label>' : "Quantity"}</dt><dd>${o.stage === 0 ? stepper(o.units) : o.units}</dd></div>
     <div><dt>Order total</dt><dd id="total" aria-live="polite">${rm(total(o))}</dd></div></dl>
     ${o.stage === 1 ? '<div class="proof"><b>' + o.mark + "</b><div>Requested initials · " + o.mark + "<br>Gold thread on navy</div></div>" : ""}
     ${o.stage === 2 ? '<label class="check"><input id="packed" type="checkbox"> I checked all ' + o.units + " items and the " + o.mark + " embroidery.</label>" : ""}
     <div class="tools">
-    ${o.stage < 4 ? '<button class="action" id="advance">' + actions[o.stage] + "</button>" : done < 3 ? '<button class="action" id="next">Next open order →</button>' : ""}
-    ${o.stage > 0 ? '<button id="undo">Undo last step</button>' : ""}
+    ${o.stage < 4 ? '<button class="action" id="advance">' + actions[o.stage] + ' <span aria-hidden="true">→</span></button>' : done < 3 ? '<button class="action" id="next">Next open order <span aria-hidden="true">→</span></button>' : ""}
+    ${o.stage > 0 ? '<button id="undo"><span aria-hidden="true">↶</span> Undo last step</button>' : ""}
     </div>`;
     get("notice").textContent = "";
     const qty = get("qty"),
       packed = get("packed"),
       advance = get("advance");
-    if (qty)
-      qty.oninput = () => {
+    if (qty) {
+      const minus = get("decrease"),
+        plus = get("increase");
+      const update = () => {
         const valid = qty.validity.valid;
         if (valid) o.units = qty.valueAsNumber;
         get("total").textContent = valid
           ? rm(total(o))
           : "Choose 1–500 whole items";
         advance.disabled = !valid;
+        qty.setAttribute("aria-invalid", String(!valid));
+        minus.disabled = !valid || o.units <= 1;
+        plus.disabled = !valid || o.units >= 500;
       };
+      qty.oninput = () => {
+        clearReset();
+        update();
+      };
+      for (const button of [minus, plus]) {
+        button.onclick = () => {
+          if (!qty.validity.valid) return;
+          if (button === minus) qty.stepDown();
+          else qty.stepUp();
+          clearReset();
+          update();
+          if (button.disabled) qty.focus();
+        };
+      }
+      update();
+    }
     if (packed) {
       advance.disabled = true;
       packed.onchange = () => {
+        clearReset();
         advance.disabled = !packed.checked;
       };
     }
     const change = (delta) => {
+      clearReset();
       o.stage += delta;
       render();
       focusDetail();
@@ -137,6 +173,7 @@
     get("desk").querySelector("h1").focus();
   }
   function exit() {
+    clearReset();
     orders = [];
     get("orders").replaceChildren();
     get("detail").replaceChildren();
@@ -146,8 +183,26 @@
   }
   get("enter").onclick = start;
   get("reset").onclick = () => {
+    snapshot = { orders, selection, checked: get("packed")?.checked };
     start();
-    get("notice").textContent = "All three sample orders restored.";
+    get("reset").hidden = true;
+    get("restore").hidden = false;
+    get("restore").focus();
+    get("notice").textContent =
+      "Demo reset. You can undo until your next edit.";
+  };
+  get("restore").onclick = () => {
+    if (!snapshot) return;
+    const { checked } = snapshot;
+    ({ orders, selection } = snapshot);
+    clearReset();
+    render();
+    if (checked && get("packed")) {
+      get("packed").checked = true;
+      get("advance").disabled = false;
+    }
+    focusDetail();
+    get("notice").textContent = "Your sample orders have been restored.";
   };
   get("exit").onclick = () => {
     exit();

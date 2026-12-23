@@ -32,7 +32,9 @@
             Step into the staff desk. Price a uniform order, review the artwork
             and send the finished batch out for delivery.
           </p>
-          <button class="action" id="enter">Continue as guest →</button>
+          <button class="action" id="enter">
+            Continue as guest <span aria-hidden="true">→</span>
+          </button>
           <p class="hint">
             Three fictional orders. No password or live account. Refresh or
             leave the demo to start over.
@@ -47,8 +49,15 @@
             <h1 tabindex="-1">Order desk</h1>
           </div>
           <div class="tools">
-            <button id="reset">Reset demo</button
-            ><button id="exit">Exit demo</button>
+            <button id="reset">
+              <span aria-hidden="true">↻</span> Reset demo
+            </button>
+            <button id="restore" hidden>
+              <span aria-hidden="true">↶</span> Undo reset
+            </button>
+            <button id="exit">
+              Exit demo <span aria-hidden="true">↗</span>
+            </button>
           </div>
         </div>
         <div class="board">

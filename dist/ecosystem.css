@@ -1044,3 +1044,74 @@ html[data-will]
 html[data-will] body:has(.project-document .case-cover[src$="cy-uniform-cover.svg"]) {
   background-image: none;
 }
+
+/* Project actions and topic controls */
+html[data-will] body :is(.case-actions, .project-page-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+html[data-will] body :is(.case-actions, .project-page-actions) :is(.button[href], .text-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 18px;
+  font: 550 0.94rem/1.4 var(--will-ui);
+  letter-spacing: normal;
+  text-transform: none;
+  border-radius: 999px;
+}
+html[data-will] body :is(.case-actions, .project-page-actions) .text-link {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+html[data-will] body :is(.case-actions, .project-page-actions) .text-link:hover {
+  text-decoration: underline;
+}
+html[data-will] body :is(.case-actions, .project-page-actions, .filter-row) :is(a,button):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+html[data-will] body :is(.case-actions, .project-page-actions, .filter-row) :is(a,button):active {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+html[data-will] body #projects .filter-row .filter {
+  min-height: 44px;
+  border-radius: 999px;
+}
+@media (max-width: 540px) {
+  html[data-will] body :is(.case-actions, .project-page-actions) :is(.button[href], .text-link) {
+    width: 100%;
+  }
+}
+
+html[data-will] #share-fallback input {
+  background: var(--panel);
+  color: var(--ink);
+  border: var(--will-border);
+  padding: 12px;
+  min-height: 44px;
+  width: 100%;
+  font: 1rem var(--will-ui);
+  border-radius: var(--will-control);
+}
+html[data-will] #share-status {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+html[data-will] #share-status:empty {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-will] body :is(.case-actions, .project-page-actions) .button[href]:hover {
+    background: var(--raised);
+    border-color: var(--muted);
+  }
+  html[data-will] body :is(.case-actions, .project-page-actions) .button.primary:hover {
+    background: color-mix(in srgb, var(--ink) 88%, var(--bg));
+    color: var(--bg);
+  }
+}

@@ -1,5 +1,9 @@
 # Me-Myself changelog
 
+## Project controls · 23 December 2026
+
+Made the guest demo the main CY Uniform action. Added quantity buttons, undo after reset, larger mobile actions and a selectable link when copying is blocked.
+
 ## CY Uniform live · 23 December 2026 UTC
 
 Verified the live project and browser-only guest exercise through a clean mobile session.

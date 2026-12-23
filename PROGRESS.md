@@ -1,5 +1,13 @@
 # Me-Myself progress
 
+## Project controls · 23 December 2026
+
+Improved the project dialog and case actions, topic targets and copy fallback. The in-memory CY desk now steps through 1–500 whole items and can restore all three orders, the selected order and the current batch check after reset. Editing or leaving clears the undo state.
+
+Passed syntax checks, static build, interaction, photo and guide tests, 13 layouts, theme and route checks at four widths, gallery and dialog coverage, Chrome and Edge guest tests including axe and isolation, and the Worker dry run. Browser emulation only. No blockers.
+
+**Exact next action** · Publish the approved change via GitHub main and verify Cloudflare and the public guest flow with fictional orders only.
+
 ## CY Uniform live · 23 December 2026 UTC
 
 Owner-approved GitHub main 9e0504e84546f9839e5dacd9e20460da3311ae9f deployed through build 6ad6347c-a9ad-49b1-92bc-9777ca60dd2c at 05:42 UTC. Version 915f5c4b-36c1-43f4-b547-6b89f3602bfb matched deployment 36156595-b3cc-4f59-9a01-934c8f9889f3 at 100%. Eleven public responses matched local artifacts after line-ending normalization. Fresh Chrome mobile emulation opened the guest desk through the live case study, priced 25 sample aprons at RM 1,200, reached the proof and exited. Real accounts, shop orders and staff systems stayed unchanged.
