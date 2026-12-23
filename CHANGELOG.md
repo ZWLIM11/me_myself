@@ -1,5 +1,9 @@
 # Me-Myself changelog
 
+## Mobile portfolio live · 23 December 2026 UTC
+
+Mobile portfolio shipped at bb50015. All four changed production resources matched local artifacts. Mobile Chrome emulation verified the menu, project filtering, clearing results, next-page links, Back and reduced motion with no page errors.
+
 ## Mobile navigation · 23 December 2026
 
 Added full-width phone navigation, larger page links and simpler project browsing. Aligned page, menu and filter feedback and made touch targets easier to use.

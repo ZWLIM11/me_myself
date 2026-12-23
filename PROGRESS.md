@@ -1,5 +1,11 @@
 # Me-Myself progress
 
+## Mobile portfolio live · 23 December 2026 UTC
+
+Owner-approved GitHub main bb50015b68e3d9de4ceda4038d7469025cb4d871 shipped via Cloudflare build 6c2732d0-91e8-4e80-9f11-f3d09a14d520. Version 61369329-c69c-45c9-a290-71cbe134a4a7 matched deployment e9d9699d-c71b-4326-836e-ccf07d20f924 at 100% traffic. All four changed production resources matched local artifacts. Mobile Chrome emulation verified the menu, project filtering, clearing results, next-page links, Back and reduced motion with no page errors.
+
+**Exact next action** · Carry docs/portfolio-mobile-release into the next development branch. Physical phone acceptance remains open. Check browser Back, photo filters and menu dismissal in mobile Safari with the device motion setting on and off.
+
 ## Mobile navigation · 23 December 2026
 
 Phone navigation, portfolio actions, section links, photo filters, contact actions and the project list now fit smaller displays. Page changes commit immediately and transitions respect both motion switches. Fixed focus when the active page is reselected and when tabbing away from the menu.
