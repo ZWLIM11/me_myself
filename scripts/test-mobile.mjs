@@ -169,6 +169,56 @@ try {
         ),
     );
   }
+  // Room destinations, project anchors and saved items must work directly on touch.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + "/#living-room");
+  for (const id of ["books", "board-games", "steam", "living-room"]) {
+    await tap('.page.active .room-map a[href="#' + id + '"]');
+    await page.locator("#" + id + ".active").waitFor();
+    assert.equal(
+      await page.locator(".page.active .room-map [aria-current]").count(),
+      1,
+    );
+    await fit();
+  }
+  await page.goto(origin + "/explore/");
+  await tap('[data-interest="cy-uniform"]');
+  assert.equal(await page.locator(".explore-card").count(), 1);
+  await tap(".save-project");
+  await tap('[data-interest="saved"]');
+  await page.reload();
+  await tap('[data-interest="saved"]');
+  assert.equal(
+    await page.locator(".save-project").getAttribute("aria-pressed"),
+    "true",
+  );
+  await tap(".save-project");
+  assert.equal(await page.locator(".explore-card").count(), 0);
+  assert.equal(await page.locator('[data-interest="saved"]:focus').count(), 1);
+  for (const id of ["interview", "ripple", "cy-uniform", "makan-mana"]) {
+    await page.goto(origin + "/projects/" + id + "/");
+    await tap('.case-jump a[href="#overview"]');
+    assert.ok(page.url().endsWith("#overview"));
+    await fit();
+    assert.ok(
+      await page
+        .locator(".case-jump a")
+        .evaluateAll(
+          (links) =>
+            links.length > 1 && links.every((l) => l.offsetHeight >= 44),
+        ),
+    );
+  }
+  await page.goto(origin + "/#board-games");
+  await tap(".game-box");
+  await page.locator("#shelf-dialog[open]").waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator("#shelf-dialog").waitFor({ state: "hidden" });
+  await tap("#motion-toggle");
+  await tap(".game-box");
+  await page.locator("#shelf-dialog[open]").waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator("#shelf-dialog").waitFor({ state: "hidden" });
   assert.deepEqual(errors, []);
   console.log(
     "Touch menus, filters, keyboard focus, history, reduced motion and mobile layouts passed.",

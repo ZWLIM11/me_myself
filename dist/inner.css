@@ -1,0 +1,266 @@
+/* Content pages and panels share the same interaction states as the main menu. */
+html[data-will] body :is(.room-map, .case-jump, .explore-filters) {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+html[data-will] body :is(.room-map, .case-jump) {
+  margin: 20px 0;
+}
+html[data-will] body :is(.room-map, .case-jump) > :is(a, span),
+html[data-will] body .explore-filters button[data-interest] {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  padding: 10px 14px;
+  min-height: 46px;
+  line-height: 1.35;
+  text-align: center;
+  border: var(--will-border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  letter-spacing: 0;
+}
+html[data-will] body .room-map span[aria-current],
+html[data-will] body .explore-filters button[aria-pressed="true"],
+html[data-will] body .explore-card .save-project[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+html[data-will] body .case-jump a:last-child {
+  background: var(--raised);
+}
+html[data-will]
+  .project-document
+  :is(.case-overview, .case-written, .case-media, .case-next, .case-more) {
+  margin-block: 16px;
+  scroll-margin-top: clamp(85px, 12vh, 115px);
+}
+html[data-will] body .project-document :is(.case-written, .case-overview) {
+  border: 1px solid var(--line);
+  border-radius: var(--will-card);
+  padding: clamp(18px, 3vw, 36px);
+  gap: 22px;
+}
+html[data-will]
+  .project-document
+  :is(.case-written, .case-overview, .case-media):target {
+  border-color: var(--muted);
+}
+html[data-will]
+  .project-document
+  :is(.case-written, .case-overview)
+  :is(li, p:not(.eyebrow)) {
+  line-height: 1.65;
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+html[data-will]
+  .project-document
+  :is(.case-written, .case-overview)
+  :is(p, ul):last-child {
+  margin-bottom: 0;
+}
+html[data-will] .project-document .case-more a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 8px;
+}
+html[data-will] .explore-shell .explore-card .save-project,
+html[data-will] .explore-shell .explore-card a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  min-height: 46px;
+  border-radius: 24px;
+  border: var(--will-border);
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  font: 500 0.92rem/1.4 var(--will-ui);
+  text-align: center;
+}
+html[data-will]
+  .explore-shell
+  .explore-card
+  .save-project[aria-pressed="true"] {
+  border-color: var(--muted);
+  background: var(--raised);
+  color: var(--ink);
+}
+html[data-will] .explore-shell .explore-card a {
+  background: var(--ink);
+  color: var(--bg);
+}
+html[data-will]
+  .portfolio
+  :is(#book-dialog, #project-dialog, #info-dialog, .collection-sheet) {
+  overscroll-behavior: contain;
+  scroll-padding-block: 60px 24px;
+}
+html[data-will]
+  body
+  :is(.library-controls, .board-filters, .item-tools, .notebook-actions)
+  :is(button, select, input) {
+  min-height: 44px;
+}
+html[data-will]
+  :is(
+    .explore-shell,
+    .project-document,
+    .room-map,
+    .library-controls,
+    .board-filters,
+    .item-tools
+  )
+  :is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-will]
+    body
+    :is(.case-jump, .room-map, .explore-filters, .explore-card)
+    :is(a, button):hover {
+    box-shadow: inset 0 0 0 1px var(--muted);
+    text-decoration: none;
+  }
+}
+@media (max-width: 760px) {
+  html[data-will] body :is(.room-map, .case-jump, .explore-filters) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  html[data-will] body .room-map {
+    margin: 0 0 24px;
+  }
+  html[data-will] body :is(.room-map, .case-jump) > :is(a, span),
+  html[data-will] body .explore-filters button[data-interest] {
+    padding: 9px 7px;
+    font-size: 0.89rem;
+  }
+  html[data-will] body .case-jump a:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  html[data-will] .project-document :is(.case-overview, .case-written) h2 {
+    font-size: 1.45rem;
+    line-height: 1.22;
+  }
+  html[data-will]
+    .project-document
+    :is(.case-overview, .case-written)
+    :is(p:not(.eyebrow), li) {
+    font-size: 0.965rem;
+  }
+  html[data-will] .project-document .case-next {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  html[data-will] .explore-shell .explore-tools {
+    margin-bottom: 24px;
+  }
+  html[data-will] .explore-shell .explore-status {
+    margin: 14px 0;
+    font-size: 0.9rem;
+  }
+  html[data-will] .explore-shell .explore-card :is(.save-project, a) {
+    width: 100%;
+    margin: 8px 0 0;
+  }
+  html[data-will]
+    .portfolio
+    .page:not(#home)
+    :is(
+      input:not([type="checkbox"], [type="range"], [type="radio"]),
+      select,
+      textarea
+    ),
+  html[data-will]
+    .portfolio
+    dialog
+    :is(
+      input:not([type="checkbox"], [type="range"], [type="radio"]),
+      select,
+      textarea
+    ) {
+    font-size: max(16px, 1rem);
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+  }
+  html[data-will]
+    .portfolio
+    .page:not(#home)
+    :is(.body-copy, .room-intro, .intro-copy) {
+    text-wrap: pretty;
+  }
+  html[data-will] body.portfolio .page .library-controls {
+    padding: 14px;
+    border-radius: var(--will-card);
+  }
+  html[data-will]
+    .portfolio
+    :is(.collection-sheet, #project-dialog, #info-dialog)
+    .close-dialog {
+    min-width: 44px;
+    min-height: 44px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  html[data-will]
+    body
+    :is(.room-map, .case-jump, .explore-filters, .item-tools, .explore-card)
+    :is(a, button):active {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+}
+/* Only the incoming surface moves. No page snapshots or delayed dismissal. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-will]:not([data-motion="off"])
+    .portfolio
+    dialog[open]:is(
+      #project-dialog,
+      #info-dialog,
+      .collection-sheet,
+      #book-dialog,
+      #shelf-dialog,
+      #video-game-dialog,
+      .reading-summary
+    ) {
+    transition: translate 160ms var(--will-ease);
+    translate: 0;
+    @starting-style {
+      translate: 0 6px;
+    }
+  }
+  html[data-will]:not([data-motion="off"])
+    .project-document
+    :is(.case-overview, .case-written, .case-media):target,
+  html[data-will]:not([data-motion="off"]) .explore-shell .explore-grid,
+  html[data-will]:not([data-motion="off"]) .project-document .case-cover {
+    animation: content-arrival 150ms ease-out;
+  }
+  @keyframes content-arrival {
+    from {
+      opacity: 0.78;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

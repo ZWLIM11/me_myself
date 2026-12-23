@@ -1,5 +1,13 @@
 # Me-Myself progress
 
+## Inner pages · 23 December 2026
+
+Updated the four case studies, Explore and the collection rooms. Room links now open the named destination in one tap. Removed the long card-to-dialog zoom, delayed dismissal and extra board-game animation. Shortlist actions restore focus, and project and information dialogs start at the top.
+
+Passed the build, syntax, interaction, photo and guide checks, 13 layout checks, all theme, route and gallery checks, mobile tests in Chrome, Edge and WebKit, and the isolated CY exercises on Chrome and Edge. Worker dry run passed. No blockers. Physical devices untested.
+
+**Exact next action** · Push the approved change via main. Compare the deployed files and test navigation and dismissal on Cloudflare.
+
 ## Mobile browser tests · 23 December 2026
 
 Local test follow-up only. WebKit may leave focus on the page after touch activation. The test verifies that the menu closes without focus in hidden content, and that keyboard activation restores focus to the toggle. Chrome, Edge and WebKit passed. No production files changed.

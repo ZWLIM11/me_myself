@@ -2,6 +2,11 @@
 (() => {
   const root = document.documentElement,
     media = matchMedia("(prefers-color-scheme: light)");
+  // Standalone project and Explore pages share the portfolio motion preference.
+  try {
+    if (localStorage.getItem("portfolio-reduce-motion")==="true")
+      document.documentElement.dataset.motion="off";
+  } catch {}
   const allowed = ["Obsidian", "Ivory", "Silver", "System"];
   const url = new URL(location.href);
   let incoming = url.searchParams.get("will-theme");

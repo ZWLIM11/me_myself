@@ -133,6 +133,7 @@
     const demo=safeUrl(config.caseStudies?.[p.id]?.demoUrl);
     document.querySelector('#project-detail .tags').insertAdjacentHTML('afterend',`<div class="project-page-actions"><a class="text-link" href="/projects/${encodeURIComponent(p.id)}/">Full project page ↗</a>${p.id==='cy-uniform'?'<a class="button primary" href="/projects/cy-uniform/demo/">Try staff demo <span aria-hidden="true">→</span></a>':''}${demo?`<a class="button${p.id==="cy-uniform"?"":" primary"}" href="${escape(demo)}" target="_blank" rel="noopener noreferrer">${p.id==="cy-uniform"?"Visit pilot shop":"Open live app"} ↗</a>`:''}</div>`);
     projectDialog.showModal();
+    projectDialog.scrollTop=0;
     projectDialog.scrollTop = 0;
   }
   window.openPortfolioProject=openProject;
@@ -144,6 +145,7 @@
     const content = type === 'resume' ? `<p class="eyebrow">AT A GLANCE</p><h2 id="info-title">Lim Ziwei</h2><p>Data Science student · Malaysia</p><div class="resume-lines"><p><strong>Education</strong><br>TAR UMT — Bachelor of Data Science (current)</p><p><strong>Interests</strong><br>Data analysis, machine learning, and intelligent systems</p><p><strong>Languages</strong><br>English, Mandarin, Malay</p></div><p>Contact me for my full résumé, or browse my projects below.</p><a href="#projects" class="button primary" data-close>Explore projects ↗</a>` : `<p class="eyebrow">LET’S CONNECT</p><h2 id="info-title">${type === 'email' ? 'Email' : 'JobStreet'} details coming soon.</h2><p>This portfolio is taking shape. For now, you can find my work on GitHub.</p><a class="button primary" href="${escape(safeUrl(config.github))}" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a>`;
     document.querySelector('#info-content').innerHTML = content;
     infoDialog.showModal();
+    infoDialog.scrollTop=0;
   }
   document.querySelectorAll('[data-dialog]').forEach(button => button.addEventListener('click', () => showInfo(button.dataset.dialog)));
   document.querySelectorAll('dialog').forEach(dialog => {

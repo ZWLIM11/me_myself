@@ -1,5 +1,9 @@
 # Me-Myself · WILL ecosystem
 
+## Inner pages · 23 December 2026
+
+Use dist/inner.css for rooms, project articles and Explore. Keep room links direct and preserve the room artwork, collection data, user motion choice and immediate dialog dismissal. Generate case pages with npm run build and run npm run test:mobile with Chrome, Edge and WebKit.
+
 ## Mobile browser tests · 23 December 2026
 
 For npm run test:mobile set WILL_TEST_ROOT to the WILL OS checkout and optionally WILL_BROWSER to edge or webkit. WebKit requires the Playwright browser installed in the configured PLAYWRIGHT_BROWSERS_PATH. Keep the same-page keyboard focus assertion on all engines.

@@ -1,5 +1,9 @@
 # Me-Myself changelog
 
+## Inner pages · 23 December 2026
+
+Improved case study navigation, filters, project shortlists, reading and gaming controls, dialog focus and room links. Replaced long zooms with short entrances and immediate closing.
+
 ## Mobile browser tests · 23 December 2026
 
 Added WebKit support to local phone navigation tests with separate touch and keyboard expectations.
